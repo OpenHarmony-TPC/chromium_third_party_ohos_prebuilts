@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote fetch="https://gitee.com/openharmony/" name="origin" review="https://openharmony.gitee.com/openharmony/"/>
+  
+  <default remote="origin" revision="master" sync-j="4"/>
+  
+  <project dest-branch="master" name="kernel_linux_patches" revision="89a2417bf6f50d8366fe84124dcfe73d5aee5a30" upstream="master"/>
+  <project dest-branch="master" name="kernel_liteos_a" path="kernel/liteos_a" revision="49bfc90a63a68d4c124e8042b9d472423b1c5d3d" upstream="master"/>
+  <project dest-branch="master" name="prebuilts_lite_sysroot" path="prebuilts/lite/sysroot" revision="a5e42731733af0350de4a48a4bfda0a2b20019fb" upstream="master"/>
+  <project dest-branch="master" name="third_party_Linux_Kernel" path="third_party/Linux_Kernel" revision="92db01686e8b76720481cda89f7d95f9b87b84ad" upstream="master"/>
+  <project dest-branch="master" name="third_party_NuttX" path="third_party/NuttX" revision="ad56b6ee0c39ce6612357aa925b38ac4a9213cd8" upstream="master"/>
+  <project dest-branch="master" name="third_party_libedit" path="third_party/libedit" revision="5150f5dcc92a9cc829b83e72d76d33f4e434e890" upstream="master"/>
+  <project dest-branch="master" name="third_party_lldb-mi" path="toolchain/lldb-mi" revision="d959991bad09746bd9689ea1dee703a3bf2ac2df" upstream="master"/>
+  <project dest-branch="master" name="third_party_llvm-project" path="toolchain/llvm-project" revision="d1aa604d90b55a96aa22af9992d170fccbd41938" upstream="master"/>
+  <project dest-branch="master" name="third_party_mingw-w64" path="third_party/mingw-w64" revision="ae9725ced9b7ed8e1f9d8baa9e323ea5e193ce0b" upstream="master"/>
+  <project dest-branch="master" name="third_party_musl" path="third_party/musl" revision="e7a4942bcabfcf24f2b325fa998942e166dd8514" upstream="master"/>
+  <project dest-branch="master" name="third_party_ncurses" path="third_party/ncurses" revision="45e28dad078852645c4793512915aeecadf58609" upstream="master"/>
+  <project dest-branch="master" name="third_party_optimized_routines" path="third_party/optimized-routines" revision="634c21284564d91b1014f79babcb3536466bcf6f" upstream="master"/>
+  <project dest-branch="master" name="third_party_zlib" path="third_party/zlib" revision="3f2cc12306eeb0c5cdd9d7958606b5a71090fe8e" upstream="master"/>
+</manifest>
