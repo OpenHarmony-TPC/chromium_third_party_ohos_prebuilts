@@ -88,7 +88,7 @@ public:
 
     SystemPropertiesAdapter& GetSystemPropertiesInstance() const;
 
-    std::unique_ptr<VSyncAdapter> GetVSyncAdapter() const;
+    VSyncAdapter& GetVSyncAdapter() const;
 
     std::unique_ptr<OhosInitWebAdapter> GetInitWebAdapter() const;
 
