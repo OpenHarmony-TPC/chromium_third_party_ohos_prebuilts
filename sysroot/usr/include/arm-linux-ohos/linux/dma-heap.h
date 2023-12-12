@@ -20,6 +20,7 @@
 #define _UAPI_LINUX_DMABUF_POOL_H
 #include <linux/ioctl.h>
 #include <linux/types.h>
+#include <stddef.h>
 #define DMA_HEAP_VALID_FD_FLAGS (O_CLOEXEC | O_ACCMODE)
 #define DMA_HEAP_VALID_HEAP_FLAGS (0)
 struct dma_heap_allocation_data {
@@ -29,5 +30,29 @@ struct dma_heap_allocation_data {
   __u64 heap_flags;
 };
 #define DMA_HEAP_IOC_MAGIC 'H'
+
+enum dma_heap_flag_owner_id {
+	OWNER_DEFAULT = 0,
+	OWNER_GPU,
+	OWNER_MEDIA,
+	COUNT_DMA_HEAP_FLAG_OWNER,
+};
+
+#define OFFSET_BIT 56 /* 7 bytes */
+
+/* Use the first byte (56-63 bits) of heap flags as owner_id flag */
+static inline void set_owner_id_for_heap_flags(__u64 *heap_flags, __u64 owner_id)
+{
+	if (heap_flags == NULL)
+		return;
+	*heap_flags |= owner_id << OFFSET_BIT;
+}
+
+/* To get the binary number of owner_id */
+static inline __u64 get_owner_id_from_heap_flags(__u64 heap_flags)
+{
+	return heap_flags >> OFFSET_BIT;
+}
+
 #define DMA_HEAP_IOCTL_ALLOC _IOWR(DMA_HEAP_IOC_MAGIC, 0x0, struct dma_heap_allocation_data)
 #endif

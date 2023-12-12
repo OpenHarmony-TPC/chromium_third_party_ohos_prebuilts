@@ -20,8 +20,8 @@
 
 #include "aafwk_app_mgr_client_adapter.h"
 #include "access_token_adapter.h"
-#include "audio_renderer_adapter.h"
 #include "audio_capturer_adapter.h"
+#include "audio_renderer_adapter.h"
 #include "audio_system_manager_adapter.h"
 #include "battery_mgr_client_adapter.h"
 #include "camera_manager_adapter.h"
@@ -37,6 +37,7 @@
 #include "imf_adapter.h"
 #include "keystore_adapter.h"
 #include "media_adapter.h"
+#include "media_codec_decoder_adapter.h"
 #include "mmi_adapter.h"
 #include "net_connect_adapter.h"
 #include "net_proxy_adapter.h"
@@ -127,7 +128,12 @@ public:
 
     std::unique_ptr<DateTimeFormatAdapter> CreateDateTimeFormatAdapter() const;
 
-private:
+    std::unique_ptr<MediaCodecDecoderAdapter> CreateMediaCodecDecoderAdapter()
+        const;
+
+    std::unique_ptr<NativeImageAdapter> CreateNativeImageAdapter() const;
+
+   private:
     OhosAdapterHelper() = default;
 
     OhosAdapterHelper(const OhosAdapterHelper&) = delete;
