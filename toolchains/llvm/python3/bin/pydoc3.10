@@ -1,5 +1,0 @@
-#!/home/dwb/worksapce/third_party_python/python3out/install/linux-x86/3.10.2/bin/python3.10
-
-import pydoc
-if __name__ == '__main__':
-    pydoc.cli()
