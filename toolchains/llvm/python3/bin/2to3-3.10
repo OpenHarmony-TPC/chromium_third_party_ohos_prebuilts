@@ -1,5 +1,0 @@
-#!/home/dwb/worksapce/third_party_python/python3out/install/linux-x86/3.10.2/bin/python3.10
-import sys
-from lib2to3.main import main
-
-sys.exit(main("lib2to3.fixes"))
