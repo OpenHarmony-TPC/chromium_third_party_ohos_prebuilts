@@ -107,6 +107,7 @@ used to filter file path.
                 <filteritem type="filename" name="*.a" desc="自研二进制文件" />
                 <filteritem type="filename" name="*.so" desc="自研二进制文件" /> 
                 <filteritem type="filename" name="*.o" desc="自研二进制文件" /> 
+                <filteritem type="filepath" name="sysroot-20231205.tar.gz" desc="自研二进制文件" /> 
                 <filteritem type="filepath" name="toolchains/llvm/.*" desc="自研二进制文件" />
                 <filteritem type="filepath" name="toolchains/lib/.*" desc="自研二进制文件" />
             </filefilter>
