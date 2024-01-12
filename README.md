@@ -31,5 +31,4 @@
     sysroot-20231205.tar.gz ： 存放路径为out/rk3568/obj/third_party/musl/usr，压缩文件为usr下include、lib文件夹压缩而成。
 
 ## 相关仓
-    [chromium_src](https://gitee.com/openharmony-sig/chromium_src/blob/master/README_ZH.md)
-
+[chromium_src](https://gitee.com/openharmony-sig/chromium_src/blob/master/README_ZH.md)
