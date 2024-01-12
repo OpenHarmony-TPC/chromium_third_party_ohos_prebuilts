@@ -1,37 +1,31 @@
 # chromium_third_party_ohos_prebuilts
-
-#### 介绍
-ohos预编译
-
-#### 软件架构
-软件架构说明
-
-
-#### 安装教程
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## 简介
+本仓用于生成OpenHarmony WebView组件所依赖的底层web内核能力的库
 
 #### 使用说明
+1. 基于OpenHarmony的源码编译生成libneb_ohos_adapter.z.so, 存放路径为: out/rk3568/web/webview，源码获取可参考[OpenHarmony代码获取指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/device-dev/get-code/sourcecode-acquire.md),编译构建可参考[编译构建指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/device-dev/subsystems/subsys-build-all.md)
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+2. 生成的libneb_ohos_adapter.z.so替换至libs目录下
 
-#### 参与贡献
+3. 执行chromium[编译构建](https://gitee.com/openharmony-sig/chromium_src/blob/master/README_ZH.md)
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+## 二进制来源说明
+1. 本项目的[chromium_third_party_ohos_prebuilts](https://gitee.com/openharmony-sig/chromium_third_party_ohos_prebuilts)仓中存在两个自研二进制文件，分别为[libnweb_ohos_adapter.z.so](https://gitee.com/openharmony-sig/chromium_third_party_ohos_prebuilts/tree/master/libs)、[sysroot-20231205.tar.gz](https://gitee.com/openharmony-sig/chromium_third_party_ohos_prebuilts/blob/master/sysroot-20231205.tar.gz)。
 
+2. 上述二进制文件均为OpenHarmony源码基于OpenHarmony OpenHarmony-v4.1-Beta1 Tag点编译生成。源码获取可参考[OpenHarmony-v4.1-Beta1代码获取指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v4.1-beta1.md#%E6%BA%90%E7%A0%81%E8%8E%B7%E5%8F%96),[编译构建指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/device-dev/subsystems/subsys-build-all.md)
+    ```
+    代码下载命令：
+    repo init -u https://gitee.com/openharmony/manifest -b OpenHarmony-4.1-Beta1 --no-repo-verify
+    repo sync -c
+    repo forall -c 'git lfs pull'
+    ```
 
-#### 特技
+3. 上述二进制在本项目中基于 ***RK3568*** 产品编译生成，编译命令为
+    ```
+    ./build.sh --product-name rk3568  --ccache
+    ```
+4. 二进制在OpenHarmony编译产物中的存放路径
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 有价值开源项目，是综合评定出的开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+    libnweb_ohos_adapter.z.so : 存放路径为out/rk3568/web/webview
+
+    sysroot-20231205.tar.gz ： 存放路径为out/rk3568/obj/third_party/musl/usr，压缩文件为usr下include、lib文件夹压缩而成
