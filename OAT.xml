@@ -77,6 +77,7 @@ used to filter file path.
                 <filteritem type="filepath" name="libs/libnweb_ohos_adapter.z.so" desc="自研二进制文件" /> 
             </filefilter>
             <filefilter name="copyrightPolicyFilter">
+                <filteritem type="filepath" name="manifest.xml" desc="OHOS自研文件,默认不加版权信息" />
             </filefilter>
         </filefilterlist>
         <licensematcherlist>
