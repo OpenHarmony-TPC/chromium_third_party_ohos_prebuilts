@@ -1,37 +1,58 @@
 # chromium_third_party_ohos_prebuilts
+## 简介
+本仓用于生成OpenHarmony WebView组件所依赖的底层web内核能力的库。
 
-#### 介绍
-ohos预编译
+## 使用说明
+1. 基于OpenHarmony的源码编译生成libneb_ohos_adapter.z.so，存放路径为: out/rk3568/web/webview，源码获取可参考[OpenHarmony代码获取指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/device-dev/get-code/sourcecode-acquire.md)，编译构建可参考[编译构建指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/device-dev/subsystems/subsys-build-all.md)。
 
-#### 软件架构
-软件架构说明
+2. 生成的libneb_ohos_adapter.z.so替换至libs目录下。
 
+3. 执行chromium[编译构建](https://gitee.com/openharmony-sig/chromium_src/blob/master/README_ZH.md)。
 
-#### 安装教程
+## 二进制来源说明
+1. 本项目的[chromium_third_party_ohos_prebuilts](https://gitee.com/openharmony-sig/chromium_third_party_ohos_prebuilts)仓中存在两个自研二进制文件，分别为[libnweb_ohos_adapter.z.so](https://gitee.com/openharmony-sig/chromium_third_party_ohos_prebuilts/tree/master/libs)、[sysroot-20231205.tar.gz](https://gitee.com/openharmony-sig/chromium_third_party_ohos_prebuilts/blob/master/sysroot-20231205.tar.gz)。
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+2. sysroot-20231205.tar.gz为OpenHarmony编译过程中的产物，基于OpenHarmony OpenHarmony-v4.1-Beta1 Tag点编译生成。源码获取可参考[OpenHarmony-v4.1-Beta1代码获取指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v4.1-beta1.md#%E6%BA%90%E7%A0%81%E8%8E%B7%E5%8F%96)，编译构建可参考[编译构建指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/device-dev/subsystems/subsys-build-all.md)。
+    ```
+    代码下载命令：
+    repo init -u https://gitee.com/openharmony/manifest -b OpenHarmony-4.1-Beta1 --no-repo-verify
+    repo sync -c
+    repo forall -c 'git lfs pull'
+    ```
 
-#### 使用说明
+3. libnweb_ohos_adapter.z.so为OpenHarmony [WebView仓](https://gitee.com/openharmony/web_webview)有改动时编译构建生成，源码获取可参考[OpenHarmony代码获取指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/device-dev/get-code/sourcecode-acquire.md)，编译构建可参考[编译构建指导](https://gitee.com/openharmony/docs/blob/master/zh-cn/device-dev/subsystems/subsys-build-all.md)。
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+4. 开发者如果想下载libnweb_ohos_adapter.z.so对应的OpenHarmony的全量代码，可参考下面流程：
+    ```
+    1. 新建目录
+    2. 进入目录执行repo init初始化命令：
+    repo init -u https://gitee.com/openharmony/manifest -b master --no-repo-verify
+    3. 删除.repo/manifest.xml
+    4. 将本仓库中的manifest.xml复制到新建目录的.repo/下
+    5. 执行下载代码命令
+    repo sync -c
+    repo forall -c 'git lfs pull'
+    ```
 
-#### 参与贡献
+5. 开发者如果对[webview仓](https://gitee.com/openharmony/web_webview)做了接口相关的改动，应该在webview仓上库完后更新本仓的manifest.xml文件，manifest.xml获取方式为：
+    
+    1. 从[OpenHarmony每日构建](http://ci.openharmony.cn/workbench/cicd/dailybuild/dailylist)下载最新版本的流水线名称为dayu200的镜像包。
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+    2. 解压镜像包，获取根目录下的manifest_tag.xml文件，文件内容覆盖掉本仓的manifest.xml。
 
+    3. 将manifest.xml和libweb_adapter.so一起上库，确保二进制可溯源
 
-#### 特技
+4. 上述二进制在本项目中基于 ***RK3568*** 产品编译生成，编译命令为：
+    ```
+    ./build.sh --product-name rk3568  --ccache
+    ```
+5. 二进制在OpenHarmony编译产物中的存放路径
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 有价值开源项目，是综合评定出的开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+    libnweb_ohos_adapter.z.so：存放路径为out/rk3568/web/webview。
+
+    sysroot-20231205.tar.gz：存放路径为out/rk3568/obj/third_party/musl/usr，压缩文件为usr下include、lib文件夹压缩而成。
+
+## 相关仓
+[chromium_src](https://gitee.com/openharmony-sig/chromium_src/blob/master)
+
+[webview](https://gitee.com/openharmony/web_webview)

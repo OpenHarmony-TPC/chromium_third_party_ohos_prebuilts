@@ -68,6 +68,7 @@ used to filter file path.
         <filefilterlist>
             <filefilter name="defaultPolicyFilter"
                 desc="Filters for compatibility,license header policies">
+                <filteritem type="filepath" name="manifest.xml" desc="OHOS自研xml文件,默认不加license" />
             </filefilter>
             <filefilter name="defaultFilter">
             </filefilter>
@@ -77,6 +78,7 @@ used to filter file path.
                 <filteritem type="filepath" name="libs/libnweb_ohos_adapter.z.so" desc="自研二进制文件" /> 
             </filefilter>
             <filefilter name="copyrightPolicyFilter">
+                <filteritem type="filepath" name="manifest.xml" desc="OHOS自研文件,默认不加版权信息" />
             </filefilter>
         </filefilterlist>
         <licensematcherlist>
