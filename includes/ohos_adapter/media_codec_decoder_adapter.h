@@ -23,7 +23,6 @@
 #include <queue>
 #include <string>
 
-#include "graphic_adapter.h"
 
 namespace OHOS::NWeb {
 enum class DecoderAdapterCode : int32_t {
@@ -120,7 +119,7 @@ class MediaCodecDecoderAdapter {
                                                     bool isRender) = 0;
 
   virtual DecoderAdapterCode SetCallbackDec(
-      const std::shared_ptr<DecoderCallbackAdapter>& callback) = 0;
+      const std::shared_ptr<DecoderCallbackAdapter> callback) = 0;
 };
 }  // namespace OHOS::NWeb
 
