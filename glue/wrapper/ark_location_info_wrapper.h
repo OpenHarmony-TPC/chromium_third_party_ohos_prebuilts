@@ -45,7 +45,7 @@ class ArkLocationInfoWrapper : public OHOS::NWeb::LocationInfo {
 
   int64_t GetTimeSinceBoot() override;
 
-  std::string GetAdditions() override;
+  std::vector<std::string> GetAdditions() override;
 
  private:
   ArkWebRefPtr<ArkLocationInfo> ctocpp_;
