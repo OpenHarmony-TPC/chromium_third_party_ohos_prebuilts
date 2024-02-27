@@ -41,8 +41,7 @@ ArkLocationInstanceWrapper::CreateLocationProxyAdapter() {
     return nullptr;
   }
 
-  return std::make_shared<ArkLocationProxyAdapterWrapper>(
-      ctocpp_->CreateLocationProxyAdapter());
+  return std::make_shared<ArkLocationProxyAdapterWrapper>(ref);
 }
 
 std::shared_ptr<NWeb::LocationRequestConfig>
@@ -53,8 +52,7 @@ ArkLocationInstanceWrapper::CreateLocationRequestConfig() {
     return nullptr;
   }
 
-  return std::make_shared<ArkLocationRequestConfigWrapper>(
-      ctocpp_->CreateLocationRequestConfig());
+  return std::make_shared<ArkLocationRequestConfigWrapper>(ref);
 }
 
 }  // namespace OHOS::ArkWeb
