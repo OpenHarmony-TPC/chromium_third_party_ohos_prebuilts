@@ -53,10 +53,10 @@ int64_t ArkLocationInfoWrapper::GetTimeSinceBoot() {
   return ctocpp_->GetTimeSinceBoot();
 }
 
-std::string ArkLocationInfoWrapper::GetAdditions() {
-  ArkWebString str = ctocpp_->GetAdditions();
-  std::string result = ArkWebStringStructToClass(str);
-  ArkWebStringStructRelease(str);
+std::vector<std::string> ArkLocationInfoWrapper::GetAdditions() {
+  ArkWebStringVector vec = ctocpp_->GetAdditions();
+  std::vector<std::string> result = ArkWebStringVectorStructToClass(vec);
+  ArkWebStringVectorStructRelease(vec);
   return result;
 }
 

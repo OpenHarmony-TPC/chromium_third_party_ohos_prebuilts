@@ -50,7 +50,7 @@ class ArkLocationInfoCToCpp
 
   int64_t GetTimeSinceBoot() override;
 
-  ArkWebString GetAdditions() override;
+  ArkWebStringVector GetAdditions() override;
 };
 
 }  // namespace OHOS::ArkWeb
