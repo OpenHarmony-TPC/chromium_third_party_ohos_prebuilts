@@ -29,41 +29,61 @@ class ArkHiSysEventAdapterWrapper : public OHOS::NWeb::HiSysEventAdapter {
  public:
   ArkHiSysEventAdapterWrapper(ArkWebRefPtr<ArkHiSysEventAdapter>);
 
-  int Write(const std::string& eventName,
-            ArkEventType type,
+  int Write(const std::string& eventName, ArkEventType type,
             const std::tuple<const std::string,
-                             const int,
-                             const std::string,
-                             const int,
-                             const std::string,
-                             const int,
-                             const std::string,
-                             const int,
-                             const std::string,
-                             const float>& data) override;
+                             const std::string>& data) override;
 
-  int Write(const std::string& eventName,
-            ArkEventType type,
+  int Write(const std::string& eventName, ArkEventType type,
             const std::tuple<const std::string,
-                             const int,
                              const std::string,
-                             const int,
-                             const std::string,
-                             const int>& data) override;
-
-  int Write(const std::string& eventName,
-            ArkEventType type,
-            const std::tuple<const std::string,
-                             const int,
-                             const std::string,
-                             const std::string,
-                             const std::string,
-                             const int,
                              const std::string,
                              const std::string>& data) override;
 
-  int Write(const std::string& eventName,
-            ArkEventType type,
+  int Write(const std::string& eventName, ArkEventType type,
+            const std::tuple<const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string>& data) override;
+
+  int Write(const std::string& eventName, ArkEventType type,
+            const std::tuple<const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string>& data) override;
+
+  int Write(const std::string& eventName, ArkEventType type,
+            const std::tuple<const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string>& data) override;
+
+  int Write(const std::string& eventName, ArkEventType type,
+            const std::tuple<const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string,
+                             const std::string>& data) override;
+
+  int Write(const std::string& eventName, ArkEventType type,
             const std::tuple<const std::string,
                              const int64_t,
                              const std::string,
