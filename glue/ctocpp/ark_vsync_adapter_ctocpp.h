@@ -37,6 +37,10 @@ class ArkVSyncAdapterCToCpp
   uint32_t RequestVsync(void* data, ArkVSyncCb cb) override;
 
   int64_t GetVSyncPeriod() override;
+
+  void SetFrameRateLinkerEnable(bool enabled) override;
+
+  void SetFramePreferredRate(int32_t preferredRate) override;
 };
 
 }  // namespace OHOS::ArkWeb

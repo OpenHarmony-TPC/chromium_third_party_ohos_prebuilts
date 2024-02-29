@@ -32,6 +32,10 @@ class ArkVSyncAdapterWrapper : public OHOS::NWeb::VSyncAdapter {
 
   int64_t GetVSyncPeriod() override;
 
+  void SetFrameRateLinkerEnable(bool enabled) override;
+
+  void SetFramePreferredRate(int32_t preferredRate) override;
+
  private:
   ArkWebRefPtr<ArkVSyncAdapter> ctocpp_;
 };

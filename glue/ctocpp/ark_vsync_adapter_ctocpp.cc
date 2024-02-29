@@ -44,6 +44,32 @@ int64_t ArkVSyncAdapterCToCpp::GetVSyncPeriod() {
   return _struct->get_vsync_period(_struct);
 }
 
+ARK_WEB_NO_SANITIZE
+void ArkVSyncAdapterCToCpp::SetFrameRateLinkerEnable(bool enabled) {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_vsync_adapter_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, );
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, set_frame_rate_linker_enable, );
+
+  // Execute
+  _struct->set_frame_rate_linker_enable(_struct, enabled);
+}
+
+ARK_WEB_NO_SANITIZE
+void ArkVSyncAdapterCToCpp::SetFramePreferredRate(int32_t preferredRate) {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_vsync_adapter_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, );
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, set_frame_preferred_rate, );
+
+  // Execute
+  _struct->set_frame_preferred_rate(_struct, preferredRate);
+}
+
 ArkVSyncAdapterCToCpp::ArkVSyncAdapterCToCpp() {}
 
 ArkVSyncAdapterCToCpp::~ArkVSyncAdapterCToCpp() {}
