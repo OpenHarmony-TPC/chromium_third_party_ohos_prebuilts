@@ -36,6 +36,8 @@
 #include "ark_iconsumer_surface_adapter_wrapper.h"
 #include "ark_imfadapter_wrapper.h"
 #include "ark_keystore_adapter_wrapper.h"
+#include "ark_media_codec_encoder_adapter_wrapper.h"
+#include "ark_media_codec_list_adapter_wrapper.h"
 #include "ark_media_codec_decoder_adapter_wrapper.h"
 #include "ark_mmi_adapter_wrapper.h"
 #include "ark_native_image_adapter_wrapper.h"
@@ -295,6 +297,19 @@ std::unique_ptr<NWeb::NativeImageAdapter>
 ArkOhosAdapterHelperWrapper::CreateNativeImageAdapter() {
   return std::make_unique<ArkNativeImageAdapterWrapper>(
       ctocpp_->CreateNativeImageAdapter());
+}
+
+std::unique_ptr<NWeb::MediaCodecAdapter>
+ArkOhosAdapterHelperWrapper::CreateMediaCodecEncoderAdapter() {
+  return std::make_unique<ArkMediaCodecEncoderAdapterWrapper>(
+      ctocpp_->CreateMediaCodecEncoderAdapter());
+}
+
+NWeb::MediaCodecListAdapter&
+ArkOhosAdapterHelperWrapper::GetMediaCodecListAdapter() {
+  static ArkMediaCodecListAdapterWrapper instance(
+      ctocpp_->GetMediaCodecListAdapter());
+  return instance;
 }
 
 }  // namespace OHOS::ArkWeb
