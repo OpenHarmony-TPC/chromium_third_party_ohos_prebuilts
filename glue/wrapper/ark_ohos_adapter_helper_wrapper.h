@@ -112,6 +112,10 @@ class ArkOhosAdapterHelperWrapper : public NWeb::OhosAdapterHelper {
 
   std::unique_ptr<NWeb::NativeImageAdapter> CreateNativeImageAdapter() override;
 
+  std::unique_ptr<NWeb::MediaCodecAdapter> CreateMediaCodecEncoderAdapter() override;
+
+  NWeb::MediaCodecListAdapter& GetMediaCodecListAdapter() override;
+
  private:
   ArkWebRefPtr<ArkOhosAdapterHelper> ctocpp_;
 };

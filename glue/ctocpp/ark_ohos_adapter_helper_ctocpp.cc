@@ -34,6 +34,8 @@
 #include "ctocpp/ark_keystore_adapter_ctocpp.h"
 #include "ctocpp/ark_media_codec_decoder_adapter_ctocpp.h"
 #include "ctocpp/ark_mmiadapter_ctocpp.h"
+#include "ctocpp/ark_media_codec_adapter_ctocpp.h"
+#include "ctocpp/ark_media_codec_list_adapter_ctocpp.h"
 #include "ctocpp/ark_native_image_adapter_ctocpp.h"
 #include "ctocpp/ark_net_connect_adapter_ctocpp.h"
 #include "ctocpp/ark_net_proxy_adapter_ctocpp.h"
@@ -730,6 +732,38 @@ ArkOhosAdapterHelperCToCpp::CreateNativeImageAdapter() {
 
   // Return type: refptr_same
   return ArkNativeImageAdapterCToCpp::Invert(_retval);
+}
+
+ARK_WEB_NO_SANITIZE
+ArkWebRefPtr<ArkMediaCodecAdapter> ArkOhosAdapterHelperCToCpp::CreateMediaCodecEncoderAdapter() {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_ohos_adapter_helper_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct,  nullptr);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, create_media_codec_encoder_adapter,  nullptr);
+
+  // Execute
+  ark_media_codec_adapter_t* _retval = _struct->create_media_codec_encoder_adapter(_struct);
+
+  // Return type: refptr_same
+  return ArkMediaCodecAdapterCToCpp::Invert(_retval);
+}
+
+ARK_WEB_NO_SANITIZE
+ArkWebRefPtr<ArkMediaCodecListAdapter> ArkOhosAdapterHelperCToCpp::GetMediaCodecListAdapter() {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_ohos_adapter_helper_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct,  nullptr);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_media_codec_list_adapter,  nullptr);
+
+  // Execute
+  ark_media_codec_list_adapter_t* _retval = _struct->get_media_codec_list_adapter(_struct);
+
+  // Return type: refptr_same
+  return ArkMediaCodecListAdapterCToCpp::Invert(_retval);
 }
 
 ArkOhosAdapterHelperCToCpp::ArkOhosAdapterHelperCToCpp() {}
