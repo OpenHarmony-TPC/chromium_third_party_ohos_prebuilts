@@ -31,4 +31,12 @@ int64_t ArkVSyncAdapterWrapper::GetVSyncPeriod() {
   return ctocpp_->GetVSyncPeriod();
 }
 
+void ArkVSyncAdapterWrapper::SetFrameRateLinkerEnable(bool enabled) {
+  return ctocpp_->SetFrameRateLinkerEnable(enabled);
+}
+
+void ArkVSyncAdapterWrapper::SetFramePreferredRate(int32_t preferredRate) {
+  return ctocpp_->SetFramePreferredRate(preferredRate);
+}
+
 }  // namespace OHOS::ArkWeb
