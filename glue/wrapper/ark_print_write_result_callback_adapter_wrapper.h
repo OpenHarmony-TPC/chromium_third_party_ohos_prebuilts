@@ -23,7 +23,7 @@
 namespace OHOS::ArkWeb {
 
 class ArkPrintWriteResultCallbackAdapterWrapper
-    : public NWeb ::PrintWriteResultCallbackAdapter {
+    : public NWeb::PrintWriteResultCallbackAdapter {
  public:
   ArkPrintWriteResultCallbackAdapterWrapper(
       ArkWebRefPtr<ArkPrintWriteResultCallbackAdapter>);

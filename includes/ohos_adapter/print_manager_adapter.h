@@ -52,7 +52,7 @@ struct PrintAttributesAdapter {
   std::string option;
 };
 
-class PrintWriteResultCallbackAdapter {
+class [[clang::lto_visibility_public]] PrintWriteResultCallbackAdapter {
  public:
   PrintWriteResultCallbackAdapter() = default;
   virtual ~PrintWriteResultCallbackAdapter() = default;
