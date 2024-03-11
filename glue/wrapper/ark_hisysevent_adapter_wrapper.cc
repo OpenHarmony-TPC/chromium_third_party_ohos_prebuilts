@@ -261,4 +261,42 @@ int ArkHiSysEventAdapterWrapper::Write(
   return result;
 }
 
+int ArkHiSysEventAdapterWrapper::Write(
+    const std::string& eventName,
+    ArkEventType type,
+    const std::tuple<const std::string,
+                     const int64_t,
+                     const std::string,
+                     const int64_t,
+                     const std::string,
+                     const int,
+                     const std::string,
+                     const int,
+                     const std::string,
+                     const int64_t,
+                     const std::string,
+                     const int>& data) {
+  ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
+  ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
+  ArkWebString ark_key2 = ArkWebStringClassToStruct(std::get<2>(data));
+  ArkWebString ark_key3 = ArkWebStringClassToStruct(std::get<4>(data));
+  ArkWebString ark_key4 = ArkWebStringClassToStruct(std::get<6>(data));
+  ArkWebString ark_key5 = ArkWebStringClassToStruct(std::get<8>(data));
+  ArkWebString ark_key6 = ArkWebStringClassToStruct(std::get<10>(data));
+
+  int result = ctocpp_->Write(
+      ark_event_name, (uint32_t)type, ark_key1, std::get<1>(data), ark_key2,
+      std::get<3>(data), ark_key3, std::get<5>(data), ark_key4, std::get<7>(data),
+      ark_key5, std::get<9>(data), ark_key6, std::get<11>(data));
+
+  ArkWebStringStructRelease(ark_event_name);
+  ArkWebStringStructRelease(ark_key1);
+  ArkWebStringStructRelease(ark_key2);
+  ArkWebStringStructRelease(ark_key3);
+  ArkWebStringStructRelease(ark_key4);
+  ArkWebStringStructRelease(ark_key5);
+  ArkWebStringStructRelease(ark_key6);
+
+  return result;
+}
 }  // namespace OHOS::ArkWeb
