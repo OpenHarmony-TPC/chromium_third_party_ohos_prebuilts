@@ -23,6 +23,9 @@ ArkAccessTokenAdapterWrapper::ArkAccessTokenAdapterWrapper(
 
 bool ArkAccessTokenAdapterWrapper::VerifyAccessToken(
     const std::string& permissionName) {
+  if (!ctocpp_) {
+    return false;
+  }
   ArkWebString ark_permissionName = ArkWebStringClassToStruct(permissionName);
   bool result = ctocpp_->VerifyAccessToken(ark_permissionName);
 

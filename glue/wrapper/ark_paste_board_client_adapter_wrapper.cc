@@ -14,10 +14,10 @@
  */
 
 #include "ark_paste_board_client_adapter_wrapper.h"
+#include "bridge/ark_web_bridge_macros.h"
 #include "ctocpp/ark_paste_data_record_adapter_ctocpp.h"
 #include "ctocpp/ark_paste_record_list_ctocpp.h"
 #include "impl/ark_paste_board_observer_adapter_impl.h"
-#include "bridge/ark_web_bridge_macros.h"
 #include "wrapper/ark_paste_data_record_adapter_wrapper.h"
 
 namespace OHOS::ArkWeb {
@@ -47,6 +47,9 @@ ArkPasteBoardClientAdapterWrapper::ArkPasteBoardClientAdapterWrapper(
 
 bool ArkPasteBoardClientAdapterWrapper::GetPasteData(
     NWeb::PasteRecordList& data) {
+  if (!ctocpp_) {
+    return false;
+  }
   ArkPasteRecordList list;
   bool result = ctocpp_->GetPasteData(list);
   data = ArkPasteRecordListStructToClass(list);
@@ -57,21 +60,33 @@ bool ArkPasteBoardClientAdapterWrapper::GetPasteData(
 void ArkPasteBoardClientAdapterWrapper::SetPasteData(
     const NWeb::PasteRecordList& data,
     NWeb::CopyOptionMode copyOption) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkPasteRecordList list = ArkPasteRecordListClassToStruct(data);
   ctocpp_->SetPasteData(list, (int32_t)copyOption);
   ArkPasteRecordListStructRelease(list);
 }
 
 bool ArkPasteBoardClientAdapterWrapper::HasPasteData() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->HasPasteData();
 }
 
 void ArkPasteBoardClientAdapterWrapper::Clear() {
+  if (!ctocpp_) {
+    return;
+  }
   ctocpp_->Clear();
 }
 
 int32_t ArkPasteBoardClientAdapterWrapper::OpenRemoteUri(
     const std::string& path) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString str = ArkWebStringClassToStruct(path);
   int32_t result = ctocpp_->OpenRemoteUri(str);
   ArkWebStringStructRelease(str);
@@ -79,15 +94,25 @@ int32_t ArkPasteBoardClientAdapterWrapper::OpenRemoteUri(
 }
 
 bool ArkPasteBoardClientAdapterWrapper::IsLocalPaste() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->IsLocalPaste();
 }
 
 uint32_t ArkPasteBoardClientAdapterWrapper::GetTokenId() {
+  if (!ctocpp_) {
+    return 0;
+  }
   return ctocpp_->GetTokenId();
 }
 
 int32_t ArkPasteBoardClientAdapterWrapper::AddPasteboardChangedObserver(
     std::shared_ptr<NWeb::PasteboardObserverAdapter> callback) {
+  if (!ctocpp_) {
+    return -1;
+  }
+
   if (CHECK_SHARED_PTR_IS_NULL(callback)) {
     return ctocpp_->AddPasteboardChangedObserver(nullptr);
   }
@@ -98,6 +123,9 @@ int32_t ArkPasteBoardClientAdapterWrapper::AddPasteboardChangedObserver(
 
 void ArkPasteBoardClientAdapterWrapper::RemovePasteboardChangedObserver(
     int32_t callbackId) {
+  if (!ctocpp_) {
+    return;
+  }
   ctocpp_->RemovePasteboardChangedObserver(callbackId);
 }
 

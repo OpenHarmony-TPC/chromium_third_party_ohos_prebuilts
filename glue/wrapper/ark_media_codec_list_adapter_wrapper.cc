@@ -22,10 +22,14 @@ ArkMediaCodecListAdapterWrapper::ArkMediaCodecListAdapterWrapper(
     : ctocpp_(ref) {}
 
 OHOS::NWeb::CapabilityDataAdapter
-ArkMediaCodecListAdapterWrapper::GetCodecCapability
-    (const std::string &mime, const bool isCodec) {
+ArkMediaCodecListAdapterWrapper::GetCodecCapability(const std::string& mime,
+                                                    const bool isCodec) {
+  if (!ctocpp_) {
+    return OHOS::NWeb::CapabilityDataAdapter();
+  }
   ArkWebString str = ArkWebStringClassToStruct(mime);
-  OHOS::NWeb::CapabilityDataAdapter adapter = ctocpp_->GetCodecCapability(str, isCodec);
+  OHOS::NWeb::CapabilityDataAdapter adapter =
+      ctocpp_->GetCodecCapability(str, isCodec);
   ArkWebStringStructRelease(str);
   return adapter;
 }

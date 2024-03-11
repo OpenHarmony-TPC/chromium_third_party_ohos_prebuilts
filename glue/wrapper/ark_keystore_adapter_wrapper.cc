@@ -23,6 +23,10 @@ ArkKeystoreAdapterWrapper::ArkKeystoreAdapterWrapper(
 
 std::string ArkKeystoreAdapterWrapper::EncryptKey(const std::string alias,
                                                   const std::string plainData) {
+  if (!ctocpp_) {
+    return "";
+  }
+
   ArkWebString ark_alias = ArkWebStringClassToStruct(alias);
   ArkWebString ark_plainData = ArkWebStringClassToStruct(plainData);
   ArkWebString ark_result = ctocpp_->EncryptKey(ark_alias, ark_plainData);
@@ -38,6 +42,10 @@ std::string ArkKeystoreAdapterWrapper::EncryptKey(const std::string alias,
 std::string ArkKeystoreAdapterWrapper::DecryptKey(
     const std::string alias,
     const std::string encryptedData) {
+  if (!ctocpp_) {
+    return "";
+  }
+
   ArkWebString ark_alias = ArkWebStringClassToStruct(alias);
   ArkWebString ark_encryptedData = ArkWebStringClassToStruct(encryptedData);
   ArkWebString ark_result = ctocpp_->EncryptKey(ark_alias, ark_encryptedData);

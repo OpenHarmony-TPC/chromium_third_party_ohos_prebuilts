@@ -14,9 +14,9 @@
  */
 
 #include "ark_audio_system_manager_adapter_wrapper.h"
+#include "bridge/ark_web_bridge_macros.h"
 #include "impl/ark_audio_manager_callback_adapter_impl.h"
 #include "impl/ark_audio_manager_device_change_callback_adapter_impl.h"
-#include "bridge/ark_web_bridge_macros.h"
 
 namespace OHOS::ArkWeb {
 
@@ -51,25 +51,40 @@ ArkAudioSystemManagerAdapterWrapper::ArkAudioSystemManagerAdapterWrapper(
     : ctocpp_(ref) {}
 
 bool ArkAudioSystemManagerAdapterWrapper::HasAudioOutputDevices() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->HasAudioOutputDevices();
 }
 
 bool ArkAudioSystemManagerAdapterWrapper::HasAudioInputDevices() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->HasAudioInputDevices();
 }
 
 int32_t ArkAudioSystemManagerAdapterWrapper::RequestAudioFocus(
     const OHOS::NWeb::AudioAdapterInterrupt& audioInterrupt) {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->RequestAudioFocus(audioInterrupt);
 }
 
 int32_t ArkAudioSystemManagerAdapterWrapper::AbandonAudioFocus(
     const OHOS::NWeb::AudioAdapterInterrupt& audioInterrupt) {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->AbandonAudioFocus(audioInterrupt);
 }
 
 int32_t ArkAudioSystemManagerAdapterWrapper::SetAudioManagerInterruptCallback(
     std::shared_ptr<OHOS::NWeb::AudioManagerCallbackAdapter> callback) {
+  if (!ctocpp_) {
+    return -1;
+  }
   if (CHECK_SHARED_PTR_IS_NULL(callback)) {
     return ctocpp_->SetAudioManagerInterruptCallback(nullptr);
   }
@@ -80,12 +95,19 @@ int32_t ArkAudioSystemManagerAdapterWrapper::SetAudioManagerInterruptCallback(
 
 int32_t
 ArkAudioSystemManagerAdapterWrapper::UnsetAudioManagerInterruptCallback() {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->UnsetAudioManagerInterruptCallback();
 }
 
 std::vector<OHOS::NWeb::AudioAdapterDeviceDesc>
 ArkAudioSystemManagerAdapterWrapper::GetDevices(
     OHOS::NWeb::AdapterDeviceFlag flag) {
+  if (!ctocpp_) {
+    return std::vector<OHOS::NWeb::AudioAdapterDeviceDesc>();
+  }
+
   ArkAudioAdapterDeviceDescVector ark_vector =
       ctocpp_->GetDevices((int32_t)flag);
   std::vector<OHOS::NWeb::AudioAdapterDeviceDesc> result =
@@ -103,6 +125,9 @@ ArkAudioSystemManagerAdapterWrapper::GetDevices(
 int32_t ArkAudioSystemManagerAdapterWrapper::SelectAudioDevice(
     OHOS::NWeb::AudioAdapterDeviceDesc desc,
     bool isInput) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkAudioAdapterDeviceDesc ark_desc = ConvertAudioAdapterDeviceDesc(desc);
   int result = ctocpp_->SelectAudioDevice(ark_desc, isInput);
 
@@ -113,6 +138,10 @@ int32_t ArkAudioSystemManagerAdapterWrapper::SelectAudioDevice(
 int32_t ArkAudioSystemManagerAdapterWrapper::SetDeviceChangeCallback(
     const std::shared_ptr<OHOS::NWeb::AudioManagerDeviceChangeCallbackAdapter>
         callback) {
+  if (!ctocpp_) {
+    return -1;
+  }
+
   if (CHECK_SHARED_PTR_IS_NULL(callback)) {
     return ctocpp_->SetDeviceChangeCallback(nullptr);
   }
@@ -122,11 +151,17 @@ int32_t ArkAudioSystemManagerAdapterWrapper::SetDeviceChangeCallback(
 }
 
 int32_t ArkAudioSystemManagerAdapterWrapper::UnsetDeviceChangeCallback() {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->UnsetDeviceChangeCallback();
 }
 
 OHOS::NWeb::AudioAdapterDeviceDesc
 ArkAudioSystemManagerAdapterWrapper::GetDefaultOutputDevice() {
+  if (!ctocpp_) {
+    return OHOS::NWeb::AudioAdapterDeviceDesc();
+  }
   ArkAudioAdapterDeviceDesc ark_desc = ctocpp_->GetDefaultOutputDevice();
   OHOS::NWeb::AudioAdapterDeviceDesc result =
       ConvertArkAudioAdapterDeviceDesc(ark_desc);
@@ -137,6 +172,9 @@ ArkAudioSystemManagerAdapterWrapper::GetDefaultOutputDevice() {
 
 OHOS::NWeb::AudioAdapterDeviceDesc
 ArkAudioSystemManagerAdapterWrapper::GetDefaultInputDevice() {
+  if (!ctocpp_) {
+    return OHOS::NWeb::AudioAdapterDeviceDesc();
+  }
   ArkAudioAdapterDeviceDesc ark_desc = ctocpp_->GetDefaultInputDevice();
   OHOS::NWeb::AudioAdapterDeviceDesc result =
       ConvertArkAudioAdapterDeviceDesc(ark_desc);

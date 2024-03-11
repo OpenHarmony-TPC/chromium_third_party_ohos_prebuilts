@@ -22,10 +22,16 @@ ArkOhosWebDataBaseAdapterWrapper::ArkOhosWebDataBaseAdapterWrapper(
     : ctocpp_(ref) {}
 
 bool ArkOhosWebDataBaseAdapterWrapper::ExistHttpAuthCredentials() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->ExistHttpAuthCredentials();
 }
 
 void ArkOhosWebDataBaseAdapterWrapper::DeleteHttpAuthCredentials() {
+  if (!ctocpp_) {
+    return;
+  }
   return ctocpp_->DeleteHttpAuthCredentials();
 }
 
@@ -34,6 +40,9 @@ void ArkOhosWebDataBaseAdapterWrapper::SaveHttpAuthCredentials(
     const std::string& realm,
     const std::string& username,
     const char* password) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString ark_host = ArkWebStringClassToStruct(host);
   ArkWebString ark_realm = ArkWebStringClassToStruct(realm);
   ArkWebString ark_username = ArkWebStringClassToStruct(username);
@@ -49,6 +58,9 @@ void ArkOhosWebDataBaseAdapterWrapper::GetHttpAuthCredentials(
     std::string& username,
     char* password,
     uint32_t passwordSize) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString ark_host = ArkWebStringClassToStruct(host);
   ArkWebString ark_realm = ArkWebStringClassToStruct(realm);
   ArkWebString ark_username = ArkWebStringClassToStruct(username);
@@ -68,6 +80,10 @@ ArkOhosWebPermissionDataBaseAdapterWrapper::
 bool ArkOhosWebPermissionDataBaseAdapterWrapper::ExistPermissionByOrigin(
     const std::string& origin,
     const OHOS::NWeb::WebPermissionType& key) {
+  if (!ctocpp_) {
+    return false;
+  }
+
   ArkWebString ark_origin = ArkWebStringClassToStruct(origin);
   const int32_t ark_key = (int32_t)key;
   bool result = ctocpp_->ExistPermissionByOrigin(ark_origin, ark_key);
@@ -79,6 +95,10 @@ bool ArkOhosWebPermissionDataBaseAdapterWrapper::GetPermissionResultByOrigin(
     const std::string& origin,
     const OHOS::NWeb::WebPermissionType& key,
     bool& result) {
+  if (!ctocpp_) {
+    return false;
+  }
+
   ArkWebString ark_origin = ArkWebStringClassToStruct(origin);
   const int32_t ark_key = (int32_t)key;
   bool res = ctocpp_->GetPermissionResultByOrigin(ark_origin, ark_key, result);
@@ -90,6 +110,9 @@ void ArkOhosWebPermissionDataBaseAdapterWrapper::SetPermissionByOrigin(
     const std::string& origin,
     const OHOS::NWeb::WebPermissionType& key,
     bool result) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString ark_origin = ArkWebStringClassToStruct(origin);
   const int32_t ark_key = (int32_t)key;
   ctocpp_->SetPermissionByOrigin(ark_origin, ark_key, result);
@@ -99,6 +122,9 @@ void ArkOhosWebPermissionDataBaseAdapterWrapper::SetPermissionByOrigin(
 void ArkOhosWebPermissionDataBaseAdapterWrapper::ClearPermissionByOrigin(
     const std::string& origin,
     const OHOS::NWeb::WebPermissionType& key) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString ark_origin = ArkWebStringClassToStruct(origin);
   const int32_t ark_key = (int32_t)key;
   ctocpp_->ClearPermissionByOrigin(ark_origin, ark_key);
@@ -107,6 +133,9 @@ void ArkOhosWebPermissionDataBaseAdapterWrapper::ClearPermissionByOrigin(
 
 void ArkOhosWebPermissionDataBaseAdapterWrapper::ClearAllPermission(
     const OHOS::NWeb::WebPermissionType& key) {
+  if (!ctocpp_) {
+    return;
+  }
   const int32_t ark_key = (int32_t)key;
   return ctocpp_->ClearAllPermission(ark_key);
 }
@@ -114,6 +143,9 @@ void ArkOhosWebPermissionDataBaseAdapterWrapper::ClearAllPermission(
 void ArkOhosWebPermissionDataBaseAdapterWrapper::GetOriginsByPermission(
     const OHOS::NWeb::WebPermissionType& key,
     std::vector<std::string>& origins) {
+  if (!ctocpp_) {
+    return;
+  }
   const int32_t ark_key = (int32_t)key;
   ArkWebStringVector vec;
   ctocpp_->GetOriginsByPermission(ark_key, vec);

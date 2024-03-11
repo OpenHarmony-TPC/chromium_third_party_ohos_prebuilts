@@ -14,9 +14,9 @@
  */
 
 #include "ark_camera_manager_adapter_wrapper.h"
+#include "bridge/ark_web_bridge_macros.h"
 #include "impl/ark_camera_buffer_listener_adapter_impl.h"
 #include "impl/ark_camera_status_callback_adapter_impl.h"
-#include "bridge/ark_web_bridge_macros.h"
 
 namespace OHOS::ArkWeb {
 
@@ -26,6 +26,9 @@ ArkCameraManagerAdapterWrapper::ArkCameraManagerAdapterWrapper(
 
 int32_t ArkCameraManagerAdapterWrapper::Create(
     std::shared_ptr<NWeb::CameraStatusCallbackAdapter> cameraStatusCallback) {
+  if (!ctocpp_) {
+    return -1;
+  }
   if (CHECK_SHARED_PTR_IS_NULL(cameraStatusCallback)) {
     return ctocpp_->Create(nullptr);
   }
@@ -36,15 +39,24 @@ int32_t ArkCameraManagerAdapterWrapper::Create(
 
 void ArkCameraManagerAdapterWrapper::GetDevicesInfo(
     std::vector<NWeb::VideoDeviceDescriptor>& devicesDiscriptor) {
+  if (!ctocpp_) {
+    return;
+  }
   ctocpp_->GetDevicesInfo((void*)(&devicesDiscriptor));
 }
 
 int32_t ArkCameraManagerAdapterWrapper::ReleaseCameraManger() {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->ReleaseCameraManger();
 }
 
 int32_t ArkCameraManagerAdapterWrapper::GetExposureModes(
     std::vector<NWeb::ExposureModeAdapter>& exposureModesAdapter) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebInt32Vector vec;
   int32_t result = ctocpp_->GetExposureModes(vec);
   for (int count = 0; count < vec.size; count++) {
@@ -58,6 +70,9 @@ int32_t ArkCameraManagerAdapterWrapper::GetExposureModes(
 
 int32_t ArkCameraManagerAdapterWrapper::GetCurrentExposureMode(
     NWeb::ExposureModeAdapter& exposureModeAdapter) {
+  if (!ctocpp_) {
+    return -1;
+  }
   int32_t temp;
   int32_t result = ctocpp_->GetCurrentExposureMode(temp);
   exposureModeAdapter = (NWeb::ExposureModeAdapter)temp;
@@ -67,37 +82,61 @@ int32_t ArkCameraManagerAdapterWrapper::GetCurrentExposureMode(
 int32_t ArkCameraManagerAdapterWrapper::GetCaptionRangeById(
     NWeb::RangeIDAdapter rangeId,
     NWeb::VideoCaptureRangeAdapter& rangeVal) {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->GetCaptionRangeById((int32_t)rangeId, rangeVal);
 }
 
 bool ArkCameraManagerAdapterWrapper::IsFocusModeSupported(
     NWeb::FocusModeAdapter focusMode) {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->IsFocusModeSupported((int32_t)focusMode);
 }
 
 NWeb::FocusModeAdapter ArkCameraManagerAdapterWrapper::GetCurrentFocusMode() {
+  if (!ctocpp_) {
+    return NWeb::FocusModeAdapter::FOCUS_MODE_MANUAL;
+  }
   return (NWeb::FocusModeAdapter)ctocpp_->GetCurrentFocusMode();
 }
 
 bool ArkCameraManagerAdapterWrapper::IsFlashModeSupported(
     NWeb::FlashModeAdapter flashMode) {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->IsFlashModeSupported((int32_t)flashMode);
 }
 
 int32_t ArkCameraManagerAdapterWrapper::RestartSession() {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->RestartSession();
 }
 
 int32_t ArkCameraManagerAdapterWrapper::StopSession(
     NWeb::CameraStopType stopType) {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->StopSession((int32_t)stopType);
 }
 
 NWeb::CameraStatusAdapter ArkCameraManagerAdapterWrapper::GetCameraStatus() {
+  if (!ctocpp_) {
+    return NWeb::CameraStatusAdapter::UNAVAILABLE;
+  }
   return (NWeb::CameraStatusAdapter)ctocpp_->GetCameraStatus();
 }
 
 bool ArkCameraManagerAdapterWrapper::IsExistCaptureTask() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->IsExistCaptureTask();
 }
 
@@ -105,6 +144,9 @@ int32_t ArkCameraManagerAdapterWrapper::StartStream(
     const std::string& deviceId,
     const NWeb::VideoCaptureParamsAdapter& captureParams,
     std::shared_ptr<NWeb::CameraBufferListenerAdapter> listener) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString str = ArkWebStringClassToStruct(deviceId);
   int32_t result;
 
@@ -120,15 +162,24 @@ int32_t ArkCameraManagerAdapterWrapper::StartStream(
 }
 
 void ArkCameraManagerAdapterWrapper::SetForegroundFlag(bool isForeground) {
+  if (!ctocpp_) {
+    return;
+  }
   ctocpp_->SetForegroundFlag(isForeground);
 }
 
 void ArkCameraManagerAdapterWrapper::SetCameraStatus(
     NWeb::CameraStatusAdapter status) {
+  if (!ctocpp_) {
+    return;
+  }
   ctocpp_->SetCameraStatus((int32_t)status);
 }
 
 std::string ArkCameraManagerAdapterWrapper::GetCurrentDeviceId() {
+  if (!ctocpp_) {
+    return "";
+  }
   ArkWebString str = ctocpp_->GetCurrentDeviceId();
   std::string result = ArkWebStringStructToClass(str);
   ArkWebStringStructRelease(str);

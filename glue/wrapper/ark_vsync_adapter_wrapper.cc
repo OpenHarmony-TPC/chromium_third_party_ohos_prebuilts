@@ -23,19 +23,31 @@ ArkVSyncAdapterWrapper::ArkVSyncAdapterWrapper(
 
 OHOS::NWeb::VSyncErrorCode ArkVSyncAdapterWrapper::RequestVsync(void* data,
                                                                 ArkVSyncCb cb) {
+  if (!ctocpp_) {
+    return OHOS::NWeb::VSyncErrorCode::ERROR;
+  }
   uint32_t result = ctocpp_->RequestVsync(data, cb);
   return (OHOS::NWeb::VSyncErrorCode)result;
 }
 
 int64_t ArkVSyncAdapterWrapper::GetVSyncPeriod() {
+  if (!ctocpp_) {
+    return 0;
+  }
   return ctocpp_->GetVSyncPeriod();
 }
 
 void ArkVSyncAdapterWrapper::SetFrameRateLinkerEnable(bool enabled) {
+  if (!ctocpp_) {
+    return;
+  }
   return ctocpp_->SetFrameRateLinkerEnable(enabled);
 }
 
 void ArkVSyncAdapterWrapper::SetFramePreferredRate(int32_t preferredRate) {
+  if (!ctocpp_) {
+    return;
+  }
   return ctocpp_->SetFramePreferredRate(preferredRate);
 }
 

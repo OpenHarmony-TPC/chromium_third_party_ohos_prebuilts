@@ -23,6 +23,10 @@ ArkDatashareAdapterWrapper::ArkDatashareAdapterWrapper(
 
 int ArkDatashareAdapterWrapper::OpenDataShareUriForRead(
     const std::string& uriStr) {
+  if (!ctocpp_) {
+    return -1;
+  }
+
   ArkWebString str = ArkWebStringClassToStruct(uriStr);
   int result = ctocpp_->OpenDataShareUriForRead(str);
 
@@ -32,6 +36,10 @@ int ArkDatashareAdapterWrapper::OpenDataShareUriForRead(
 
 std::string ArkDatashareAdapterWrapper::GetFileDisplayName(
     const std::string& uriStr) {
+  if (!ctocpp_) {
+    return "";
+  }
+
   ArkWebString ark_str = ArkWebStringClassToStruct(uriStr);
   ArkWebString ark_result = ctocpp_->GetFileDisplayName(ark_str);
 
@@ -43,6 +51,10 @@ std::string ArkDatashareAdapterWrapper::GetFileDisplayName(
 }
 
 std::string ArkDatashareAdapterWrapper::GetRealPath(const std::string& uriStr) {
+  if (!ctocpp_) {
+    return "";
+  }
+
   ArkWebString ark_str = ArkWebStringClassToStruct(uriStr);
   ArkWebString ark_result = ctocpp_->GetRealPath(ark_str);
 

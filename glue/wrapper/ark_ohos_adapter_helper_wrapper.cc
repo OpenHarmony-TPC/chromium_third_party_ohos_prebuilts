@@ -36,9 +36,9 @@
 #include "ark_iconsumer_surface_adapter_wrapper.h"
 #include "ark_imfadapter_wrapper.h"
 #include "ark_keystore_adapter_wrapper.h"
+#include "ark_media_codec_decoder_adapter_wrapper.h"
 #include "ark_media_codec_encoder_adapter_wrapper.h"
 #include "ark_media_codec_list_adapter_wrapper.h"
-#include "ark_media_codec_decoder_adapter_wrapper.h"
 #include "ark_mmi_adapter_wrapper.h"
 #include "ark_native_image_adapter_wrapper.h"
 #include "ark_net_connect_adapter_wrapper.h"
@@ -59,6 +59,7 @@
 #include "ark_vsync_adapter_wrapper.h"
 #include "ark_web_timezone_info_wrapper.h"
 #include "ark_window_adapter_wrapper.h"
+#include "bridge/ark_web_bridge_macros.h"
 
 namespace OHOS::NWeb {
 
@@ -78,32 +79,62 @@ ArkOhosAdapterHelperWrapper::ArkOhosAdapterHelperWrapper(
 
 std::unique_ptr<NWeb::AafwkAppMgrClientAdapter>
 ArkOhosAdapterHelperWrapper::CreateAafwkAdapter() {
-  return std::make_unique<ArkAafwkAppMgrClientAdapterWrapper>(
-      ctocpp_->CreateAafwkAdapter());
+  ArkWebRefPtr<ArkAafwkAppMgrClientAdapter> adapter =
+      ctocpp_->CreateAafwkAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkAafwkAppMgrClientAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::PowerMgrClientAdapter>
 ArkOhosAdapterHelperWrapper::CreatePowerMgrClientAdapter() {
-  return std::make_unique<ArkPowerMgrClientAdapterWrapper>(
-      ctocpp_->CreatePowerMgrClientAdapter());
+  ArkWebRefPtr<ArkPowerMgrClientAdapter> adapter =
+      ctocpp_->CreatePowerMgrClientAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkPowerMgrClientAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::DisplayManagerAdapter>
 ArkOhosAdapterHelperWrapper::CreateDisplayMgrAdapter() {
-  return std::make_unique<ArkDisplayManagerAdapterWrapper>(
-      ctocpp_->CreateDisplayMgrAdapter());
+  ArkWebRefPtr<ArkDisplayManagerAdapter> adapter =
+      ctocpp_->CreateDisplayMgrAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkDisplayManagerAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::BatteryMgrClientAdapter>
 ArkOhosAdapterHelperWrapper::CreateBatteryClientAdapter() {
-  return std::make_unique<ArkBatteryMgrClientAdapterWrapper>(
-      ctocpp_->CreateBatteryClientAdapter());
+  ArkWebRefPtr<ArkBatteryMgrClientAdapter> adapter =
+      ctocpp_->CreateBatteryClientAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkBatteryMgrClientAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::NetConnectAdapter>
 ArkOhosAdapterHelperWrapper::CreateNetConnectAdapter() {
-  return std::make_unique<ArkNetConnectAdapterWrapper>(
-      ctocpp_->CreateNetConnectAdapter());
+  ArkWebRefPtr<ArkNetConnectAdapter> adapter =
+      ctocpp_->CreateNetConnectAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkNetConnectAdapterWrapper>(adapter);
 }
 
 NWeb::OhosWebDataBaseAdapter&
@@ -120,14 +151,26 @@ NWeb::PasteBoardClientAdapter& ArkOhosAdapterHelperWrapper::GetPasteBoard() {
 
 std::unique_ptr<NWeb::AudioRendererAdapter>
 ArkOhosAdapterHelperWrapper::CreateAudioRendererAdapter() {
-  return std::make_unique<ArkAudioRendererAdapterWrapper>(
-      ctocpp_->CreateAudioRendererAdapter());
+  ArkWebRefPtr<ArkAudioRendererAdapter> adapter =
+      ctocpp_->CreateAudioRendererAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkAudioRendererAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::AudioCapturerAdapter>
 ArkOhosAdapterHelperWrapper::CreateAudioCapturerAdapter() {
-  return std::make_unique<ArkAudioCapturerAdapterWrapper>(
-      ctocpp_->CreateAudioCapturerAdapter());
+  ArkWebRefPtr<ArkAudioCapturerAdapter> adapter =
+      ctocpp_->CreateAudioCapturerAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkAudioCapturerAdapterWrapper>(adapter);
 }
 
 NWeb::AudioSystemManagerAdapter&
@@ -146,23 +189,39 @@ ArkOhosAdapterHelperWrapper::GetWebPermissionDataBaseInstance() {
 
 std::unique_ptr<NWeb::MMIAdapter>
 ArkOhosAdapterHelperWrapper::CreateMMIAdapter() {
-  return std::make_unique<ArkMMIAdapterWrapper>(ctocpp_->CreateMMIAdapter());
+  ArkWebRefPtr<ArkMMIAdapter> adapter = ctocpp_->CreateMMIAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkMMIAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::SocPerfClientAdapter>
 ArkOhosAdapterHelperWrapper::CreateSocPerfClientAdapter() {
-  return std::make_unique<ArkSocPerfClientAdapterWrapper>(
-      ctocpp_->CreateSocPerfClientAdapter());
+  ArkWebRefPtr<ArkSocPerfClientAdapter> adapter =
+      ctocpp_->CreateSocPerfClientAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkSocPerfClientAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::OhosResourceAdapter>
 ArkOhosAdapterHelperWrapper::GetResourceAdapter(const std::string& hapPath) {
   ArkWebString str = ArkWebStringClassToStruct(hapPath);
-  std::unique_ptr<NWeb::OhosResourceAdapter> result =
-      std::make_unique<ArkOhosResourceAdapterWrapper>(
-          ctocpp_->GetResourceAdapter(str));
+  ArkWebRefPtr<ArkOhosResourceAdapter> adapter =
+      ctocpp_->GetResourceAdapter(str);
   ArkWebStringStructRelease(str);
-  return result;
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkOhosResourceAdapterWrapper>(adapter);
 }
 
 NWeb::SystemPropertiesAdapter&
@@ -179,8 +238,13 @@ NWeb::VSyncAdapter& ArkOhosAdapterHelperWrapper::GetVSyncAdapter() {
 
 std::unique_ptr<NWeb::OhosInitWebAdapter>
 ArkOhosAdapterHelperWrapper::GetInitWebAdapter() {
-  return std::make_unique<ArkOhosInitWebAdapterWrapper>(
-      ctocpp_->GetInitWebAdapter());
+  ArkWebRefPtr<ArkOhosInitWebAdapter> adapter = ctocpp_->GetInitWebAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkOhosInitWebAdapterWrapper>(adapter);
 }
 
 NWeb::KeystoreAdapter&
@@ -204,13 +268,25 @@ NWeb::DatashareAdapter& ArkOhosAdapterHelperWrapper::GetDatashareInstance() {
 
 std::unique_ptr<NWeb::IMFAdapter>
 ArkOhosAdapterHelperWrapper::CreateIMFAdapter() {
-  return std::make_unique<ArkIMFAdapterWrapper>(ctocpp_->CreateIMFAdapter());
+  ArkWebRefPtr<ArkIMFAdapter> adapter = ctocpp_->CreateIMFAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkIMFAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::CertManagerAdapter>
 ArkOhosAdapterHelperWrapper::GetRootCertDataAdapter() {
-  return std::make_unique<ArkCertManagerAdapterWrapper>(
-      ctocpp_->GetRootCertDataAdapter());
+  ArkWebRefPtr<ArkCertManagerAdapter> adapter =
+      ctocpp_->GetRootCertDataAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkCertManagerAdapterWrapper>(adapter);
 }
 
 NWeb::AccessTokenAdapter&
@@ -222,8 +298,14 @@ ArkOhosAdapterHelperWrapper::GetAccessTokenAdapterInstance() {
 
 std::unique_ptr<NWeb::EventHandlerAdapter>
 ArkOhosAdapterHelperWrapper::GetEventHandlerAdapter() {
-  return std::make_unique<ArkEventHandlerAdapterWrapper>(
-      ctocpp_->GetEventHandlerAdapter());
+  ArkWebRefPtr<ArkEventHandlerAdapter> adapter =
+      ctocpp_->GetEventHandlerAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkEventHandlerAdapterWrapper>(adapter);
 }
 
 NWeb::PrintManagerAdapter&
@@ -235,14 +317,25 @@ ArkOhosAdapterHelperWrapper::GetPrintManagerInstance() {
 
 std::unique_ptr<NWeb::IConsumerSurfaceAdapter>
 ArkOhosAdapterHelperWrapper::CreateConsumerSurfaceAdapter() {
-  return std::make_unique<ArkIConsumerSurfaceAdapterWrapper>(
-      ctocpp_->CreateConsumerSurfaceAdapter());
+  ArkWebRefPtr<ArkIConsumerSurfaceAdapter> adapter =
+      ctocpp_->CreateConsumerSurfaceAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkIConsumerSurfaceAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::PlayerAdapter>
 ArkOhosAdapterHelperWrapper::CreatePlayerAdapter() {
-  return std::make_unique<ArkPlayerAdapterWrapper>(
-      ctocpp_->CreatePlayerAdapter());
+  ArkWebRefPtr<ArkPlayerAdapter> adapter = ctocpp_->CreatePlayerAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkPlayerAdapterWrapper>(adapter);
 }
 
 NWeb::WindowAdapter& ArkOhosAdapterHelperWrapper::GetWindowAdapterInstance() {
@@ -277,32 +370,62 @@ ArkOhosAdapterHelperWrapper::GetCameraManagerAdapter() {
 
 std::unique_ptr<NWeb::ScreenCaptureAdapter>
 ArkOhosAdapterHelperWrapper::CreateScreenCaptureAdapter() {
-  return std::make_unique<ArkScreenCaptureAdapterWrapper>(
-      ctocpp_->CreateScreenCaptureAdapter());
+  ArkWebRefPtr<ArkScreenCaptureAdapter> adapter =
+      ctocpp_->CreateScreenCaptureAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkScreenCaptureAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::DateTimeFormatAdapter>
 ArkOhosAdapterHelperWrapper::CreateDateTimeFormatAdapter() {
-  return std::make_unique<ArkDateTimeFormatAdapterWrapper>(
-      ctocpp_->CreateDateTimeFormatAdapter());
+  ArkWebRefPtr<ArkDateTimeFormatAdapter> adapter =
+      ctocpp_->CreateDateTimeFormatAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkDateTimeFormatAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::MediaCodecDecoderAdapter>
 ArkOhosAdapterHelperWrapper::CreateMediaCodecDecoderAdapter() {
-  return std::make_unique<ArkMediaCodecDecoderAdapterWrapper>(
-      ctocpp_->CreateMediaCodecDecoderAdapter());
+  ArkWebRefPtr<ArkMediaCodecDecoderAdapter> adapter =
+      ctocpp_->CreateMediaCodecDecoderAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkMediaCodecDecoderAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::NativeImageAdapter>
 ArkOhosAdapterHelperWrapper::CreateNativeImageAdapter() {
-  return std::make_unique<ArkNativeImageAdapterWrapper>(
-      ctocpp_->CreateNativeImageAdapter());
+  ArkWebRefPtr<ArkNativeImageAdapter> adapter =
+      ctocpp_->CreateNativeImageAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkNativeImageAdapterWrapper>(adapter);
 }
 
 std::unique_ptr<NWeb::MediaCodecAdapter>
 ArkOhosAdapterHelperWrapper::CreateMediaCodecEncoderAdapter() {
-  return std::make_unique<ArkMediaCodecEncoderAdapterWrapper>(
-      ctocpp_->CreateMediaCodecEncoderAdapter());
+  ArkWebRefPtr<ArkMediaCodecAdapter> adapter =
+      ctocpp_->CreateMediaCodecEncoderAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkMediaCodecEncoderAdapterWrapper>(adapter);
 }
 
 NWeb::MediaCodecListAdapter&
