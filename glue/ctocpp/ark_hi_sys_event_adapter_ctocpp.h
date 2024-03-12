@@ -94,7 +94,7 @@ class ArkHiSysEventAdapterCToCpp
             const ArkWebString key5, const int64_t value5,
             const ArkWebString key6, const int value6) override;
 
-  int Write(const ArkWebString* eventName,
+  int Write(const ArkWebString& eventName,
             uint32_t type,
             const ArkWebString key1, const int64_t value1,
             const ArkWebString key2, const int64_t value2,
