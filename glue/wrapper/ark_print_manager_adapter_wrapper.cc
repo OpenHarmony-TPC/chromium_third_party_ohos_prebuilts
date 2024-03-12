@@ -14,8 +14,8 @@
  */
 
 #include "ark_print_manager_adapter_wrapper.h"
-#include "impl/ark_print_document_adapter_adapter_impl.h"
 #include "bridge/ark_web_bridge_macros.h"
+#include "impl/ark_print_document_adapter_adapter_impl.h"
 
 namespace OHOS::ArkWeb {
 
@@ -27,6 +27,9 @@ int32_t ArkPrintManagerAdapterWrapper::StartPrint(
     const std::vector<std::string>& fileList,
     const std::vector<uint32_t>& fdList,
     std::string& taskId) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebStringVector arkFileList = ArkWebStringVectorClassToStruct(fileList);
   ArkWebUint32Vector arkFdList =
       ArkWebBasicVectorClassToStruct<uint32_t, ArkWebUint32Vector>(fdList);
@@ -43,9 +46,12 @@ int32_t ArkPrintManagerAdapterWrapper::Print(
     const std::string& printJobName,
     const std::shared_ptr<NWeb::PrintDocumentAdapterAdapter> listener,
     const NWeb::PrintAttributesAdapter& printAttributes) {
+  if (!ctocpp_) {
+    return -1;
+  }
+
   ArkWebString str = ArkWebStringClassToStruct(printJobName);
   int32_t result;
-
   if (CHECK_SHARED_PTR_IS_NULL(listener)) {
     result = ctocpp_->Print(str, nullptr, printAttributes);
   } else {
@@ -62,6 +68,10 @@ int32_t ArkPrintManagerAdapterWrapper::Print(
     const std::shared_ptr<NWeb::PrintDocumentAdapterAdapter> listener,
     const NWeb::PrintAttributesAdapter& printAttributes,
     void* contextToken) {
+  if (!ctocpp_) {
+    return -1;
+  }
+
   ArkWebString str = ArkWebStringClassToStruct(printJobName);
   int32_t result;
 

@@ -14,8 +14,8 @@
  */
 
 #include "ark_net_proxy_adapter_wrapper.h"
-#include "impl/ark_net_proxy_event_callback_adapter_impl.h"
 #include "bridge/ark_web_bridge_macros.h"
+#include "impl/ark_net_proxy_event_callback_adapter_impl.h"
 
 namespace OHOS::ArkWeb {
 
@@ -25,6 +25,9 @@ ArkNetProxyAdapterWrapper::ArkNetProxyAdapterWrapper(
 
 void ArkNetProxyAdapterWrapper::RegNetProxyEvent(
     std::shared_ptr<OHOS::NWeb::NetProxyEventCallbackAdapter> eventCallback) {
+  if (!ctocpp_) {
+    return;
+  }
   if (CHECK_SHARED_PTR_IS_NULL(eventCallback)) {
     return ctocpp_->RegNetProxyEvent(nullptr);
   }
@@ -34,10 +37,16 @@ void ArkNetProxyAdapterWrapper::RegNetProxyEvent(
 }
 
 bool ArkNetProxyAdapterWrapper::StartListen() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->StartListen();
 }
 
 void ArkNetProxyAdapterWrapper::StopListen() {
+  if (!ctocpp_) {
+    return;
+  }
   return ctocpp_->StopListen();
 }
 
@@ -45,6 +54,9 @@ void ArkNetProxyAdapterWrapper::GetProperty(std::string& host,
                                             uint16_t& port,
                                             std::string& pacUrl,
                                             std::string& exclusion) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString ark_host, ark_pacUrl, ark_exclusion;
   ctocpp_->GetProperty(ark_host, port, ark_pacUrl, ark_exclusion);
   host = ArkWebStringStructToClass(ark_host);

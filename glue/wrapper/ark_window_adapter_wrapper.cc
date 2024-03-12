@@ -23,10 +23,16 @@ ArkWindowAdapterWrapper::ArkWindowAdapterWrapper(
 
 ArkWebNativeWindow ArkWindowAdapterWrapper::CreateNativeWindowFromSurface(
     void* pSurface) {
+  if (!ctocpp_) {
+    return nullptr;
+  }
   return ctocpp_->CreateNativeWindowFromSurface(pSurface);
 }
 
 void ArkWindowAdapterWrapper::DestroyNativeWindow(ArkWebNativeWindow window) {
+  if (!ctocpp_) {
+    return;
+  }
   ctocpp_->DestroyNativeWindow(window);
 }
 
@@ -34,6 +40,9 @@ int32_t ArkWindowAdapterWrapper::NativeWindowSetBufferGeometry(
     ArkWebNativeWindow window,
     int32_t width,
     int32_t height) {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->NativeWindowSetBufferGeometry(window, width, height);
 }
 

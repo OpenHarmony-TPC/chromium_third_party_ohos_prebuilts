@@ -21,16 +21,19 @@ ArkHiSysEventAdapterWrapper::ArkHiSysEventAdapterWrapper(
     ArkWebRefPtr<ArkHiSysEventAdapter> ref)
     : ctocpp_(ref) {}
 
-int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
-                                       ArkEventType type,
-                                       const std::tuple<const std::string,
-                                                        const std::string>& data) {
+int ArkHiSysEventAdapterWrapper::Write(
+    const std::string& eventName,
+    ArkEventType type,
+    const std::tuple<const std::string, const std::string>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_value1 = ArkWebStringClassToStruct(std::get<1>(data));
 
-  int result = ctocpp_->Write(ark_event_name, (uint32_t)type,
-                              ark_key1, ark_value1);
+  int result =
+      ctocpp_->Write(ark_event_name, (uint32_t)type, ark_key1, ark_value1);
 
   ArkWebStringStructRelease(ark_event_name);
   ArkWebStringStructRelease(ark_key1);
@@ -39,20 +42,24 @@ int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
   return result;
 }
 
-int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
-                                       ArkEventType type,
-                                       const std::tuple<const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string>& data) {
+int ArkHiSysEventAdapterWrapper::Write(
+    const std::string& eventName,
+    ArkEventType type,
+    const std::tuple<const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_value1 = ArkWebStringClassToStruct(std::get<1>(data));
   ArkWebString ark_key2 = ArkWebStringClassToStruct(std::get<2>(data));
   ArkWebString ark_value2 = ArkWebStringClassToStruct(std::get<3>(data));
 
-  int result = ctocpp_->Write(ark_event_name, (uint32_t)type,
-                              ark_key1, ark_value1, ark_key2, ark_value2);
+  int result = ctocpp_->Write(ark_event_name, (uint32_t)type, ark_key1,
+                              ark_value1, ark_key2, ark_value2);
 
   ArkWebStringStructRelease(ark_event_name);
   ArkWebStringStructRelease(ark_key1);
@@ -63,14 +70,18 @@ int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
   return result;
 }
 
-int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
-                                       ArkEventType type,
-                                       const std::tuple<const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string>& data) {
+int ArkHiSysEventAdapterWrapper::Write(
+    const std::string& eventName,
+    ArkEventType type,
+    const std::tuple<const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_value1 = ArkWebStringClassToStruct(std::get<1>(data));
@@ -79,9 +90,9 @@ int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
   ArkWebString ark_key3 = ArkWebStringClassToStruct(std::get<4>(data));
   ArkWebString ark_value3 = ArkWebStringClassToStruct(std::get<5>(data));
 
-  int result = ctocpp_->Write(ark_event_name, (uint32_t)type, ark_key1,
-                              ark_value1, ark_key2, ark_value2,
-                              ark_key3, ark_value3);
+  int result =
+      ctocpp_->Write(ark_event_name, (uint32_t)type, ark_key1, ark_value1,
+                     ark_key2, ark_value2, ark_key3, ark_value3);
 
   ArkWebStringStructRelease(ark_event_name);
   ArkWebStringStructRelease(ark_key1);
@@ -105,6 +116,9 @@ int ArkHiSysEventAdapterWrapper::Write(
                      const std::string,
                      const std::string,
                      const std::string>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_value1 = ArkWebStringClassToStruct(std::get<1>(data));
@@ -132,18 +146,22 @@ int ArkHiSysEventAdapterWrapper::Write(
   return result;
 }
 
-int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
-                                       ArkEventType type,
-                                       const std::tuple<const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string>& data) {
+int ArkHiSysEventAdapterWrapper::Write(
+    const std::string& eventName,
+    ArkEventType type,
+    const std::tuple<const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_value1 = ArkWebStringClassToStruct(std::get<1>(data));
@@ -156,10 +174,10 @@ int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
   ArkWebString ark_key5 = ArkWebStringClassToStruct(std::get<8>(data));
   ArkWebString ark_value5 = ArkWebStringClassToStruct(std::get<9>(data));
 
-  int result = ctocpp_->Write(ark_event_name, (uint32_t)type, ark_key1,
-                              ark_value1, ark_key2, ark_value2,
-                              ark_key3, ark_value3, ark_key4,
-                              ark_value4, ark_key5, ark_value5);
+  int result =
+      ctocpp_->Write(ark_event_name, (uint32_t)type, ark_key1, ark_value1,
+                     ark_key2, ark_value2, ark_key3, ark_value3, ark_key4,
+                     ark_value4, ark_key5, ark_value5);
 
   ArkWebStringStructRelease(ark_event_name);
   ArkWebStringStructRelease(ark_key1);
@@ -176,20 +194,24 @@ int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
   return result;
 }
 
-int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
-                                       ArkEventType type,
-                                       const std::tuple<const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string,
-                                                        const std::string>& data) {
+int ArkHiSysEventAdapterWrapper::Write(
+    const std::string& eventName,
+    ArkEventType type,
+    const std::tuple<const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string,
+                     const std::string>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_value1 = ArkWebStringClassToStruct(std::get<1>(data));
@@ -204,11 +226,10 @@ int ArkHiSysEventAdapterWrapper::Write(const std::string& eventName,
   ArkWebString ark_key6 = ArkWebStringClassToStruct(std::get<10>(data));
   ArkWebString ark_value6 = ArkWebStringClassToStruct(std::get<11>(data));
 
-  int result = ctocpp_->Write(ark_event_name, (uint32_t)type, ark_key1,
-                              ark_value1, ark_key2, ark_value2,
-                              ark_key3, ark_value3, ark_key4,
-                              ark_value4, ark_key5, ark_value5,
-                              ark_key6, ark_value6);
+  int result =
+      ctocpp_->Write(ark_event_name, (uint32_t)type, ark_key1, ark_value1,
+                     ark_key2, ark_value2, ark_key3, ark_value3, ark_key4,
+                     ark_value4, ark_key5, ark_value5, ark_key6, ark_value6);
 
   ArkWebStringStructRelease(ark_event_name);
   ArkWebStringStructRelease(ark_key1);
@@ -238,6 +259,9 @@ int ArkHiSysEventAdapterWrapper::Write(
                      const std::vector<uint16_t>,
                      const std::string,
                      const int>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_key2 = ArkWebStringClassToStruct(std::get<2>(data));

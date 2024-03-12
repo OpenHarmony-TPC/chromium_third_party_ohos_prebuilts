@@ -23,6 +23,9 @@ ArkHiTraceAdapterWrapper::ArkHiTraceAdapterWrapper(
 
 void ArkHiTraceAdapterWrapper::StartTrace(const std::string& value,
                                           float limit) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString str = ArkWebStringClassToStruct(value);
   ctocpp_->StartTrace(str, limit);
 
@@ -30,12 +33,18 @@ void ArkHiTraceAdapterWrapper::StartTrace(const std::string& value,
 }
 
 void ArkHiTraceAdapterWrapper::FinishTrace() {
+  if (!ctocpp_) {
+    return;
+  }
   ctocpp_->FinishTrace();
 }
 
 void ArkHiTraceAdapterWrapper::StartAsyncTrace(const std::string& value,
                                                int32_t taskId,
                                                float limit) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString str = ArkWebStringClassToStruct(value);
   ctocpp_->StartAsyncTrace(str, taskId, limit);
 
@@ -44,6 +53,9 @@ void ArkHiTraceAdapterWrapper::StartAsyncTrace(const std::string& value,
 
 void ArkHiTraceAdapterWrapper::FinishAsyncTrace(const std::string& value,
                                                 int32_t taskId) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString str = ArkWebStringClassToStruct(value);
   ctocpp_->FinishAsyncTrace(str, taskId);
 
@@ -52,6 +64,9 @@ void ArkHiTraceAdapterWrapper::FinishAsyncTrace(const std::string& value,
 
 void ArkHiTraceAdapterWrapper::CountTrace(const std::string& name,
                                           int64_t count) {
+  if (!ctocpp_) {
+    return;
+  }
   ArkWebString str = ArkWebStringClassToStruct(name);
   ctocpp_->CountTrace(str, count);
 
@@ -59,6 +74,9 @@ void ArkHiTraceAdapterWrapper::CountTrace(const std::string& name,
 }
 
 bool ArkHiTraceAdapterWrapper::IsHiTraceEnable() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->IsHiTraceEnable();
 }
 

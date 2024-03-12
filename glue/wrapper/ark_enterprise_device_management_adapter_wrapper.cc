@@ -14,8 +14,8 @@
  */
 
 #include "ark_enterprise_device_management_adapter_wrapper.h"
-#include "impl/ark_edm_policy_changed_event_callback_adapter_impl.h"
 #include "bridge/ark_web_bridge_macros.h"
+#include "impl/ark_edm_policy_changed_event_callback_adapter_impl.h"
 
 namespace OHOS::ArkWeb {
 
@@ -26,6 +26,9 @@ ArkEnterpriseDeviceManagementAdapterWrapper::
 
 int32_t ArkEnterpriseDeviceManagementAdapterWrapper::GetPolicies(
     std::string& policies) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString str = ArkWebStringClassToStruct(policies);
   int32_t result = ctocpp_->GetPolicies(str);
   policies = ArkWebStringStructToClass(str);
@@ -37,6 +40,9 @@ void ArkEnterpriseDeviceManagementAdapterWrapper::
     RegistPolicyChangeEventCallback(
         std::shared_ptr<NWeb::EdmPolicyChangedEventCallbackAdapter>
             eventCallback) {
+  if (!ctocpp_) {
+    return;
+  }
   if (CHECK_SHARED_PTR_IS_NULL(eventCallback)) {
     return ctocpp_->RegistPolicyChangeEventCallback(nullptr);
   }
@@ -46,10 +52,16 @@ void ArkEnterpriseDeviceManagementAdapterWrapper::
 }
 
 bool ArkEnterpriseDeviceManagementAdapterWrapper::StartObservePolicyChange() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->StartObservePolicyChange();
 }
 
 bool ArkEnterpriseDeviceManagementAdapterWrapper::StopObservePolicyChange() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->StopObservePolicyChange();
 }
 

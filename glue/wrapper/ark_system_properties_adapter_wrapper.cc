@@ -22,10 +22,16 @@ ArkSystemPropertiesAdapterWrapper::ArkSystemPropertiesAdapterWrapper(
     : ctocpp_(ref) {}
 
 bool ArkSystemPropertiesAdapterWrapper::GetResourceUseHapPathEnable() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->GetResourceUseHapPathEnable();
 }
 
 std::string ArkSystemPropertiesAdapterWrapper::GetDeviceInfoProductModel() {
+  if (!ctocpp_) {
+    return "";
+  }
   ArkWebString str = ctocpp_->GetDeviceInfoProductModel();
   std::string result = ArkWebStringStructToClass(str);
   ArkWebStringStructRelease(str);
@@ -33,6 +39,9 @@ std::string ArkSystemPropertiesAdapterWrapper::GetDeviceInfoProductModel() {
 }
 
 std::string ArkSystemPropertiesAdapterWrapper::GetDeviceInfoBrand() {
+  if (!ctocpp_) {
+    return "";
+  }
   ArkWebString str = ctocpp_->GetDeviceInfoBrand();
   std::string result = ArkWebStringStructToClass(str);
   ArkWebStringStructRelease(str);
@@ -40,24 +49,39 @@ std::string ArkSystemPropertiesAdapterWrapper::GetDeviceInfoBrand() {
 }
 
 int32_t ArkSystemPropertiesAdapterWrapper::GetDeviceInfoMajorVersion() {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->GetDeviceInfoMajorVersion();
 }
 
 OHOS::NWeb::ProductDeviceType
 ArkSystemPropertiesAdapterWrapper::GetProductDeviceType() {
+  if (!ctocpp_) {
+    return OHOS::NWeb::ProductDeviceType::DEVICE_TYPE_UNKNOWN;
+  }
   int32_t result = ctocpp_->GetProductDeviceType();
   return (OHOS::NWeb::ProductDeviceType)result;
 }
 
 bool ArkSystemPropertiesAdapterWrapper::GetWebOptimizationValue() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->GetWebOptimizationValue();
 }
 
 bool ArkSystemPropertiesAdapterWrapper::GetLockdownModeStatus() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->GetLockdownModeStatus();
 }
 
 std::string ArkSystemPropertiesAdapterWrapper::GetUserAgentOSName() {
+  if (!ctocpp_) {
+    return "";
+  }
   ArkWebString str = ctocpp_->GetUserAgentOSName();
   std::string result = ArkWebStringStructToClass(str);
   ArkWebStringStructRelease(str);
@@ -65,14 +89,23 @@ std::string ArkSystemPropertiesAdapterWrapper::GetUserAgentOSName() {
 }
 
 int32_t ArkSystemPropertiesAdapterWrapper::GetSoftwareMajorVersion() {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->GetSoftwareMajorVersion();
 }
 
 int32_t ArkSystemPropertiesAdapterWrapper::GetSoftwareSeniorVersion() {
+  if (!ctocpp_) {
+    return -1;
+  }
   return ctocpp_->GetSoftwareSeniorVersion();
 }
 
 std::string ArkSystemPropertiesAdapterWrapper::GetNetlogMode() {
+  if (!ctocpp_) {
+    return "";
+  }
   ArkWebString str = ctocpp_->GetNetlogMode();
   std::string result = ArkWebStringStructToClass(str);
   ArkWebStringStructRelease(str);
@@ -80,6 +113,9 @@ std::string ArkSystemPropertiesAdapterWrapper::GetNetlogMode() {
 }
 
 bool ArkSystemPropertiesAdapterWrapper::GetTraceDebugEnable() {
+  if (!ctocpp_) {
+    return false;
+  }
   return ctocpp_->GetTraceDebugEnable();
 }
 
