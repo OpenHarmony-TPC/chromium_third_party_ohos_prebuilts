@@ -106,6 +106,31 @@ class ArkHiSysEventAdapterWrapper : public OHOS::NWeb::HiSysEventAdapter {
                              const int64_t,
                              const std::string,
                              const int>& data) override;
+
+int Write(const std::string& eventName, ArkEventType type,
+          const std::tuple<const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const uint32_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t,
+                           const std::string, const int64_t>& data) override;
  private:
   ArkWebRefPtr<ArkHiSysEventAdapter> ctocpp_;
 };
