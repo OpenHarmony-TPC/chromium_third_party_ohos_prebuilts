@@ -104,74 +104,130 @@ enum class ContainerFormatTypeAdapter: int32_t {
     CFT_BUTT,
 };
 
-struct AudioCaptureInfoAdapter {
-    /* Audio capture sample rate info */
-    int32_t audioSampleRate;
-    /* Audio capture channel info */
-    int32_t audioChannels;
-    /* Audio capture source type */
-    AudioCaptureSourceTypeAdapter audioSource = AudioCaptureSourceTypeAdapter::SOURCE_DEFAULT;
+class AudioCaptureInfoAdapter {
+public:
+  AudioCaptureInfoAdapter() = default;
+  
+  virtual ~AudioCaptureInfoAdapter() = default; 
+
+  /* Audio capture sample rate info */
+  virtual int32_t GetAudioSampleRate() = 0;
+
+  /* Audio capture channel info */
+  virtual int32_t GetAudioChannels() = 0;   
+
+  /* Audio capture source type */
+  virtual AudioCaptureSourceTypeAdapter GetAudioSource() = 0; 
+}; 
+
+class AudioEncInfoAdapter {
+public:
+  AudioEncInfoAdapter() = default;
+
+  virtual ~AudioEncInfoAdapter() = default;
+
+  /* Audio encoder bitrate */
+  virtual int32_t GetAudioBitrate() = 0;
+
+  /* Audio codec format */
+  virtual AudioCodecFormatAdapter GetAudioCodecformat() = 0;  
 };
 
-struct AudioEncInfoAdapter {
-    /* Audio encoder bitrate */
-    int32_t audioBitrate = 0;
-    /* Audio codec format */
-    AudioCodecFormatAdapter audioCodecformat = AudioCodecFormatAdapter::AUDIO_DEFAULT;
+class AudioInfoAdapter {
+public:
+  AudioInfoAdapter() = default;
+  
+  virtual ~AudioInfoAdapter() = default;
+
+  /* Audio capture info of microphone */
+  virtual std::shared_ptr<AudioCaptureInfoAdapter> GetMicCapInfo() = 0;
+
+  /* Audio capture info of inner */
+  virtual std::shared_ptr<AudioCaptureInfoAdapter> GetInnerCapInfo() = 0;
+
+  /* Audio encoder info, no need to set, while dataType = ORIGINAL_STREAM_DATA_TYPE */
+  virtual std::shared_ptr<AudioEncInfoAdapter> GetAudioEncInfo() = 0;
 };
 
-struct AudioInfoAdapter {
-    /* Audio capture info of microphone */
-    AudioCaptureInfoAdapter micCapInfo;
-    /* Audio capture info of inner */
-    AudioCaptureInfoAdapter innerCapInfo;
-    /* Audio encoder info, no need to set, while dataType = ORIGINAL_STREAM_DATA_TYPE */
-    AudioEncInfoAdapter audioEncInfo;
+class VideoCaptureInfoAdapter {
+public:
+  VideoCaptureInfoAdapter() = default;
+
+  virtual ~VideoCaptureInfoAdapter() = default;
+
+  /* Display id, should be set while captureMode = CAPTURE_SPECIFIED_SCREEN */
+  virtual uint64_t GetDisplayId() = 0;
+
+  /* The ids of mission, should be set while captureMode = CAPTURE_SPECIFIED_WINDOW */
+  virtual std::list<int32_t> GetTaskIDs() = 0;
+
+  /* Video frame width of avscreeencapture */
+  virtual int32_t GetVideoFrameWidth() = 0;
+
+  /* Video frame height of avscreeencapture */
+  virtual int32_t GetVideoFrameHeight() = 0;
+
+  /* Video source type of avscreeencapture */
+  virtual VideoSourceTypeAdapter GetVideoSourceType() = 0;
 };
 
-struct VideoCaptureInfoAdapter {
-    /* Display id, should be set while captureMode = CAPTURE_SPECIFIED_SCREEN */
-    uint64_t displayId = 0;
-    /* The ids of mission, should be set while captureMode = CAPTURE_SPECIFIED_WINDOW */
-    std::list<int32_t> taskIDs;
-    /* Video frame width of avscreeencapture */
-    int32_t videoFrameWidth = 0;
-    /* Video frame height of avscreeencapture */
-    int32_t videoFrameHeight = 0;
-    /* Video source type of avscreeencapture */
-    VideoSourceTypeAdapter videoSource = VideoSourceTypeAdapter::VIDEO_SOURCE_SURFACE_RGBA;
+class VideoEncInfoAdapter {
+public:
+  VideoEncInfoAdapter() = default;
+
+  virtual ~VideoEncInfoAdapter() = default;
+
+  /* Video encoder format */
+  virtual VideoCodecFormatAdapter GetVideoCodecFormat() = 0;
+
+  /* Video encoder bitrate */
+  virtual int32_t GetVideoBitrate() = 0;
+
+  /* Video encoder frame rate */
+  virtual int32_t GetVideoFrameRate() = 0;
 };
 
-struct VideoEncInfoAdapter {
-    /* Video encoder format */
-    VideoCodecFormatAdapter videoCodec = VideoCodecFormatAdapter::VIDEO_DEFAULT;
-    /* Video encoder bitrate */
-    int32_t videoBitrate = 0;
-    /* Video encoder frame rate */
-    int32_t videoFrameRate = 0;
+class VideoInfoAdapter {
+public:
+  VideoInfoAdapter() = default;
+
+  virtual ~VideoInfoAdapter() = default;
+
+  /* Video capture info */
+  virtual std::shared_ptr<VideoCaptureInfoAdapter> GetVideoCapInfo() = 0;
+
+  /* Video encoder info */
+  virtual std::shared_ptr<VideoEncInfoAdapter> GetVideoEncInfo() = 0;
 };
 
-struct VideoInfoAdapter {
-    /* Video capture info */
-    VideoCaptureInfoAdapter videoCapInfo;
-    /* Video encoder info */
-    VideoEncInfoAdapter videoEncInfo;
+class RecorderInfoAdapter {
+public:
+  RecorderInfoAdapter() = default;
+
+  virtual ~RecorderInfoAdapter() = default;
+
+  /* Recorder file url */
+  virtual std::string GetUrl() = 0;
+
+  /* Recorder file format */
+  virtual ContainerFormatTypeAdapter GetFileFormat() = 0;
 };
 
-struct RecorderInfoAdapter {
-    /* Recorder file url */
-    std::string url;
-    /* Recorder file format */
-    ContainerFormatTypeAdapter fileFormat = ContainerFormatTypeAdapter::CFT_MPEG_4A_TYPE;
-};
+class ScreenCaptureConfigAdapter {
+public:
+  ScreenCaptureConfigAdapter() = default;
 
-struct ScreenCaptureConfigAdapter {
-    CaptureModeAdapter captureMode = CaptureModeAdapter::CAPTURE_INVAILD;
-    DataTypeAdapter dataType = DataTypeAdapter::INVAILD_DATA_TYPE;
-    AudioInfoAdapter audioInfo;
-    VideoInfoAdapter videoInfo;
-    /* should be set, while dataType = CAPTURE_FILE */
-    RecorderInfoAdapter recorderInfo;
+  virtual ~ScreenCaptureConfigAdapter() = default;
+
+  virtual CaptureModeAdapter GetCaptureMode() = 0;
+
+  virtual DataTypeAdapter GetDataType() = 0;
+
+  virtual std::shared_ptr<AudioInfoAdapter> GetAudioInfo() = 0;
+
+  virtual std::shared_ptr<VideoInfoAdapter> GetVideoInfo() = 0;
+
+  virtual std::shared_ptr<RecorderInfoAdapter> GetRecorderInfo() = 0;
 };
 
 class ScreenCaptureCallbackAdapter {
@@ -193,7 +249,7 @@ public:
 
     virtual ~ScreenCaptureAdapter() = default;
 
-    virtual int32_t Init(const ScreenCaptureConfigAdapter& config) = 0;
+    virtual int32_t Init(const std::shared_ptr<ScreenCaptureConfigAdapter> config) = 0;
 
     virtual int32_t SetMicrophoneEnable(bool enable) = 0;
 
