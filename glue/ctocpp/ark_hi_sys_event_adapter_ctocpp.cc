@@ -197,7 +197,7 @@ int ArkHiSysEventAdapterCToCpp::Write(const ArkWebString& eventName, uint32_t ty
   ark_hi_sys_event_adapter_t* _struct = GetStruct();
   ARK_WEB_CTOCPP_CHECK_PARAM(_struct,  0);
 
-  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, write7,  0);
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, write8,  0);
 
   // Execute
   return _struct->write8(_struct,
