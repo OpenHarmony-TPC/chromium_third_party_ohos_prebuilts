@@ -300,6 +300,9 @@ int ArkHiSysEventAdapterWrapper::Write(
                      const int64_t,
                      const std::string,
                      const int>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_key2 = ArkWebStringClassToStruct(std::get<2>(data));
@@ -350,6 +353,9 @@ int ArkHiSysEventAdapterWrapper::Write(
                      const std::string, const int64_t,
                      const std::string, const int64_t,
                      const std::string, const int64_t>& data) {
+  if (!ctocpp_) {
+    return -1;
+  }
   ArkWebString ark_event_name = ArkWebStringClassToStruct(eventName);
   ArkWebString ark_key1 = ArkWebStringClassToStruct(std::get<0>(data));
   ArkWebString ark_key2 = ArkWebStringClassToStruct(std::get<2>(data));
