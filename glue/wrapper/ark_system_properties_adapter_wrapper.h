@@ -52,6 +52,8 @@ class ArkSystemPropertiesAdapterWrapper
 
   bool GetTraceDebugEnable() override;
 
+  std::string GetSiteIsolationMode() override;
+
  private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;
 };

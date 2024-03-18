@@ -119,4 +119,11 @@ bool ArkSystemPropertiesAdapterWrapper::GetTraceDebugEnable() {
   return ctocpp_->GetTraceDebugEnable();
 }
 
+std::string ArkSystemPropertiesAdapterWrapper::GetSiteIsolationMode() {
+  ArkWebString str = ctocpp_->GetSiteIsolationMode();
+  std::string result = ArkWebStringStructToClass(str);
+  ArkWebStringStructRelease(str);
+  return result;
+}
+
 }  // namespace OHOS::ArkWeb
