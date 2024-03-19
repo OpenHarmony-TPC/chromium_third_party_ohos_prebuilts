@@ -41,6 +41,8 @@ class ArkWindowAdapterCToCpp
   int32_t NativeWindowSetBufferGeometry(void* window,
                                         int32_t width,
                                         int32_t height) override;
+
+  void NativeWindowSurfaceCleanCache(void* window) override;
 };
 
 }  // namespace OHOS::ArkWeb

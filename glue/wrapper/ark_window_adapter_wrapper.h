@@ -38,6 +38,7 @@ class ArkWindowAdapterWrapper : public OHOS::NWeb::WindowAdapter {
                                         int32_t width,
                                         int32_t height) override;
 
+  void NativeWindowSurfaceCleanCache(ArkWebNativeWindow window) override;
  private:
   ArkWebRefPtr<ArkWindowAdapter> ctocpp_;
 };
