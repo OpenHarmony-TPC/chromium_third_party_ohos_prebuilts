@@ -179,6 +179,19 @@ bool ArkSystemPropertiesAdapterCToCpp::GetTraceDebugEnable() {
   return _struct->get_trace_debug_enable(_struct);
 }
 
+ARK_WEB_NO_SANITIZE
+ArkWebString ArkSystemPropertiesAdapterCToCpp::GetSiteIsolationMode() {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_system_properties_adapter_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct,  ark_web_string_default);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_site_isolation_mode,  ark_web_string_default);
+
+  // Execute
+  return _struct->get_site_isolation_mode(_struct);
+}
+
 ArkSystemPropertiesAdapterCToCpp::ArkSystemPropertiesAdapterCToCpp() {}
 
 ArkSystemPropertiesAdapterCToCpp::~ArkSystemPropertiesAdapterCToCpp() {}

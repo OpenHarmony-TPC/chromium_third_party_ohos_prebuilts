@@ -57,6 +57,8 @@ class ArkSystemPropertiesAdapterCToCpp
   ArkWebString GetNetlogMode() override;
 
   bool GetTraceDebugEnable() override;
+
+  ArkWebString GetSiteIsolationMode() override;
 };
 
 }  // namespace OHOS::ArkWeb
