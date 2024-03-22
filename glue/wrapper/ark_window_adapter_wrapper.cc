@@ -46,4 +46,11 @@ int32_t ArkWindowAdapterWrapper::NativeWindowSetBufferGeometry(
   return ctocpp_->NativeWindowSetBufferGeometry(window, width, height);
 }
 
+void ArkWindowAdapterWrapper::NativeWindowSurfaceCleanCache(ArkWebNativeWindow window) {
+  if (!ctocpp_) {
+    return;
+  }
+  ctocpp_->NativeWindowSurfaceCleanCache(window);
+}
+
 }  // namespace OHOS::ArkWeb

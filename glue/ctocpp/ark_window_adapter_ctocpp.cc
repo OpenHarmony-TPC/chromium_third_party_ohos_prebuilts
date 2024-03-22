@@ -62,6 +62,20 @@ int32_t ArkWindowAdapterCToCpp::NativeWindowSetBufferGeometry(void* window,
                                                     height);
 }
 
+ARK_WEB_NO_SANITIZE
+void ArkWindowAdapterCToCpp::NativeWindowSurfaceCleanCache(void* window) {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_window_adapter_t *_struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, );
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct,
+                                   native_window_surface_clean_cache, );
+
+  // Execute
+  _struct->native_window_surface_clean_cache(_struct, window);
+}
+
 ArkWindowAdapterCToCpp::ArkWindowAdapterCToCpp() {}
 
 ArkWindowAdapterCToCpp::~ArkWindowAdapterCToCpp() {}

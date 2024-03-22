@@ -18,9 +18,9 @@
 
 #pragma once
 
+#include "graphic_adapter.h"
 #include "include/ark_web_base_ref_counted.h"
 #include "include/ark_web_types.h"
-#include "graphic_adapter.h"
 
 typedef void (*ArkVSyncCb)(int64_t, void*);
 typedef void (*ArkOnFrameAvailableCb)(void* ctx);
@@ -138,6 +138,9 @@ class ArkWindowAdapter : public virtual ArkWebBaseRefCounted {
   virtual int32_t NativeWindowSetBufferGeometry(void* window,
                                                 int32_t width,
                                                 int32_t height) = 0;
+
+  /*--web engine()--*/
+  virtual void NativeWindowSurfaceCleanCache(void* window) = 0;
 };
 
 /*--web engine(source=library)--*/
