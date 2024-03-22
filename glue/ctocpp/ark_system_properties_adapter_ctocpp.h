@@ -59,6 +59,10 @@ class ArkSystemPropertiesAdapterCToCpp
   bool GetTraceDebugEnable() override;
 
   ArkWebString GetSiteIsolationMode() override;
+
+  bool GetOOPGPUEnable() override;
+
+  void SetOOPGPUDisable() override;
 };
 
 }  // namespace OHOS::ArkWeb

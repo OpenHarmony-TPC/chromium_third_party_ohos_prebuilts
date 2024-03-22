@@ -54,6 +54,10 @@ class ArkSystemPropertiesAdapterWrapper
 
   std::string GetSiteIsolationMode() override;
 
+  bool GetOOPGPUEnable() override;
+
+  void SetOOPGPUDisable() override;
+
  private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;
 };
