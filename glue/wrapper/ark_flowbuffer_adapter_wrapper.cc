@@ -21,8 +21,8 @@ ArkFlowbufferAdapterWrapper::ArkFlowbufferAdapterWrapper(
     ArkWebRefPtr<ArkFlowbufferAdapter> ref)
     : ctocpp_(ref) {}
 
-bool ArkFlowbufferAdapterWrapper::StartPerformanceBoost() {
-  ctocpp_->StartPerformanceBoost();
+void ArkFlowbufferAdapterWrapper::StartPerformanceBoost() {
+    ctocpp_->StartPerformanceBoost();
 }
 
 void* ArkFlowbufferAdapterWrapper::CreateAshmem(size_t size, int mapType, int& fd) {
