@@ -31,6 +31,7 @@
 #include "ark_display_manager_adapter_wrapper.h"
 #include "ark_enterprise_device_management_adapter_wrapper.h"
 #include "ark_event_handler_adapter_wrapper.h"
+#include "ark_flowbuffer_adapter_wrapper.h"
 #include "ark_hisysevent_adapter_wrapper.h"
 #include "ark_hitrace_adapter_wrapper.h"
 #include "ark_iconsumer_surface_adapter_wrapper.h"
@@ -433,6 +434,18 @@ ArkOhosAdapterHelperWrapper::GetMediaCodecListAdapter() {
   static ArkMediaCodecListAdapterWrapper instance(
       ctocpp_->GetMediaCodecListAdapter());
   return instance;
+}
+
+std::unique_ptr<NWeb::FlowbufferAdapter>
+ArkOhosAdapterHelperWrapper::CreateFlowbufferAdapter() {
+  ArkWebRefPtr<ArkFlowbufferAdapter> adapter =
+      ctocpp_->CreateFlowbufferAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkFlowbufferAdapterWrapper>(adapter);
 }
 
 }  // namespace OHOS::ArkWeb

@@ -27,6 +27,7 @@
 #include "ctocpp/ark_display_manager_adapter_ctocpp.h"
 #include "ctocpp/ark_enterprise_device_management_adapter_ctocpp.h"
 #include "ctocpp/ark_event_handler_adapter_ctocpp.h"
+#include "ctocpp/ark_flowbuffer_adapter_ctocpp.h"
 #include "ctocpp/ark_hi_sys_event_adapter_ctocpp.h"
 #include "ctocpp/ark_hitrace_adapter_ctocpp.h"
 #include "ctocpp/ark_iconsumer_surface_adapter_ctocpp.h"
@@ -764,6 +765,22 @@ ArkWebRefPtr<ArkMediaCodecListAdapter> ArkOhosAdapterHelperCToCpp::GetMediaCodec
 
   // Return type: refptr_same
   return ArkMediaCodecListAdapterCToCpp::Invert(_retval);
+}
+
+ARK_WEB_NO_SANITIZE
+ArkWebRefPtr<ArkFlowbufferAdapter> ArkOhosAdapterHelperCToCpp::CreateFlowbufferAdapter() {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_ohos_adapter_helper_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct,  nullptr);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, create_flowbuffer_adapter,  nullptr);
+
+  // Execute
+  ark_flowbuffer_adapter_t* _retval = _struct->create_flowbuffer_adapter(_struct);
+
+  // Return type: refptr_same
+  return ArkFlowbufferAdapterCToCpp::Invert(_retval);
 }
 
 ArkOhosAdapterHelperCToCpp::ArkOhosAdapterHelperCToCpp() {}
