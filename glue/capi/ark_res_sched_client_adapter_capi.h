@@ -54,6 +54,10 @@ typedef void (*ark_res_sched_client_adapter_report_nweb_init)(
     int32_t statusAdapter,
     int32_t nweb_id);
 
+typedef void (*ark_res_sched_client_adapter_report_render_process_status)(
+    int32_t statusAdapter,
+    pid_t pid);
+
 #ifdef __cplusplus
 }
 #endif
