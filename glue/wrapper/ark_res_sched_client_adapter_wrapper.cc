@@ -65,4 +65,16 @@ void ResSchedClientAdapter::ReportRenderProcessStatus(ResSchedStatusAdapter stat
   return OHOS::ArkWeb::ArkResSchedClientAdapter::ReportRenderProcessStatus(
       (int32_t)statusAdapter, pid);
 }
+
+bool ResSchedClientAdapter::ReportScreenCapture(ResSchedStatusAdapter statusAdapter,
+                                            pid_t pid) {
+  return OHOS::ArkWeb::ArkResSchedClientAdapter::ReportScreenCapture(
+      (int32_t)statusAdapter, pid);
+}
+
+bool ResSchedClientAdapter::ReportVideoPlaying(ResSchedStatusAdapter statusAdapter,
+                                            pid_t pid) {
+  return OHOS::ArkWeb::ArkResSchedClientAdapter::ReportVideoPlaying(
+      (int32_t)statusAdapter, pid);
+}
 }  // namespace OHOS::NWeb
