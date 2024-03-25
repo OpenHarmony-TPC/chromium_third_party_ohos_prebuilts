@@ -54,6 +54,8 @@ class ArkSystemPropertiesAdapterWrapper
 
   std::string GetSiteIsolationMode() override;
 
+  int32_t GetFlowBufMaxFd() override;
+
  private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;
 };

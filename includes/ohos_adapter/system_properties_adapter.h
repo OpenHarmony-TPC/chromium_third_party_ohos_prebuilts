@@ -59,6 +59,8 @@ public:
     virtual bool GetTraceDebugEnable() = 0;
 
     virtual std::string GetSiteIsolationMode() = 0;
+
+    virtual int32_t GetFlowBufMaxFd() = 0;
 };
 
 }  // namespace OHOS::NWeb
