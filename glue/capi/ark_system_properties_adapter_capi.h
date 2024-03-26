@@ -71,7 +71,6 @@ typedef struct _ark_system_properties_adapter_t {
 
   int32_t (ARK_WEB_CALLBACK *get_flow_buf_max_fd)(
       struct _ark_system_properties_adapter_t* self);
-  }
 } ark_system_properties_adapter_t;
 
 #ifdef __cplusplus
