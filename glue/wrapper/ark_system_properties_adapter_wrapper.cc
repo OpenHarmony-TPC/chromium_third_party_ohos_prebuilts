@@ -126,4 +126,18 @@ std::string ArkSystemPropertiesAdapterWrapper::GetSiteIsolationMode() {
   return result;
 }
 
+bool ArkSystemPropertiesAdapterWrapper::GetOOPGPUEnable() {
+  if (!ctocpp_) {
+    return false;
+  }
+  return ctocpp_->GetOOPGPUEnable();
+}
+
+void ArkSystemPropertiesAdapterWrapper::SetOOPGPUDisable() {
+  if (!ctocpp_) {
+    return;
+  }
+  ctocpp_->SetOOPGPUDisable();
+}
+
 }  // namespace OHOS::ArkWeb
