@@ -59,6 +59,8 @@ class ArkSystemPropertiesAdapterCToCpp
   bool GetTraceDebugEnable() override;
 
   ArkWebString GetSiteIsolationMode() override;
+
+  int32_t GetFlowBufMaxFd() override;
 };
 
 }  // namespace OHOS::ArkWeb
