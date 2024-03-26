@@ -69,6 +69,9 @@ typedef struct _ark_system_properties_adapter_t {
   ArkWebString (ARK_WEB_CALLBACK *get_site_isolation_mode)(
       struct _ark_system_properties_adapter_t* self);
 
+  int32_t (ARK_WEB_CALLBACK *get_flow_buf_max_fd)(
+      struct _ark_system_properties_adapter_t* self);
+
   bool(ARK_WEB_CALLBACK* get_oop_gpu_enable)(
       struct _ark_system_properties_adapter_t* self);
 

@@ -70,6 +70,9 @@ class ArkSystemPropertiesAdapter : public virtual ArkWebBaseRefCounted {
   virtual ArkWebString GetSiteIsolationMode() = 0;
 
   /*--web engine()--*/
+  virtual int32_t GetFlowBufMaxFd() = 0;
+
+  /*--web engine()--*/
   virtual bool GetOOPGPUEnable() = 0;
 
   /*--web engine()--*/

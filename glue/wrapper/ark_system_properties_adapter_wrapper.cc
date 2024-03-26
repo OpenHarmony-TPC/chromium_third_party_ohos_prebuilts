@@ -126,6 +126,13 @@ std::string ArkSystemPropertiesAdapterWrapper::GetSiteIsolationMode() {
   return result;
 }
 
+int32_t ArkSystemPropertiesAdapterWrapper::GetFlowBufMaxFd() {
+  if (!ctocpp_) {
+    return -1;
+  }
+  return ctocpp_->GetFlowBufMaxFd();
+}
+
 bool ArkSystemPropertiesAdapterWrapper::GetOOPGPUEnable() {
   if (!ctocpp_) {
     return false;

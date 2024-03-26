@@ -193,6 +193,19 @@ ArkWebString ArkSystemPropertiesAdapterCToCpp::GetSiteIsolationMode() {
 }
 
 ARK_WEB_NO_SANITIZE
+int32_t ArkSystemPropertiesAdapterCToCpp::GetFlowBufMaxFd() {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_system_properties_adapter_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct,  0);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_flow_buf_max_fd,  0);
+
+  // Execute
+  return _struct->get_flow_buf_max_fd(_struct);
+}
+
+ARK_WEB_NO_SANITIZE
 bool ArkSystemPropertiesAdapterCToCpp::GetOOPGPUEnable() {
   ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
 
