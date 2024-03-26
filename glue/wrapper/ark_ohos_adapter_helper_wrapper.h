@@ -116,6 +116,8 @@ class ArkOhosAdapterHelperWrapper : public NWeb::OhosAdapterHelper {
 
   NWeb::MediaCodecListAdapter& GetMediaCodecListAdapter() override;
 
+  std::unique_ptr<NWeb::FlowbufferAdapter> CreateFlowbufferAdapter() override;
+
  private:
   ArkWebRefPtr<ArkOhosAdapterHelper> ctocpp_;
 };
