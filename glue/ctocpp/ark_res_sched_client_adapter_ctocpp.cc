@@ -129,7 +129,7 @@ void ArkResSchedClientAdapter::ReportRenderProcessStatus(int32_t statusAdapter,
 
   if (!OpenAndSymIfNeed(
           func_report_render_process_status,
-          "ark_res_sched_client_adapter_report_render_process_status")) {
+          "ark_res_sched_client_adapter_report_render_process_status_static")) {
     return;
   }
 
