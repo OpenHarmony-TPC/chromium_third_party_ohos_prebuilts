@@ -113,10 +113,12 @@ class ArkOhosAdapterHelperCToCpp
       override;
 
   ArkWebRefPtr<ArkNativeImageAdapter> CreateNativeImageAdapter() override;
+
   ArkWebRefPtr<ArkMediaCodecAdapter> CreateMediaCodecEncoderAdapter() override;
 
-
   ArkWebRefPtr<ArkMediaCodecListAdapter> GetMediaCodecListAdapter() override;
+
+  ArkWebRefPtr<ArkFlowbufferAdapter> CreateFlowbufferAdapter() override;
 };
 
 }  // namespace OHOS::ArkWeb

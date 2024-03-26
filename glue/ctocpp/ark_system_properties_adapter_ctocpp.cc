@@ -205,6 +205,32 @@ int32_t ArkSystemPropertiesAdapterCToCpp::GetFlowBufMaxFd() {
   return _struct->get_flow_buf_max_fd(_struct);
 }
 
+ARK_WEB_NO_SANITIZE
+bool ArkSystemPropertiesAdapterCToCpp::GetOOPGPUEnable() {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_system_properties_adapter_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, false);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_oop_gpu_enable, false);
+
+  // Execute
+  return _struct->get_oop_gpu_enable(_struct);
+}
+
+ARK_WEB_NO_SANITIZE
+void ArkSystemPropertiesAdapterCToCpp::SetOOPGPUDisable() {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_system_properties_adapter_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, );
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, set_oop_gpu_disable, );
+
+  // Execute
+  _struct->set_oop_gpu_disable(_struct);
+}
+
 ArkSystemPropertiesAdapterCToCpp::ArkSystemPropertiesAdapterCToCpp() {}
 
 ArkSystemPropertiesAdapterCToCpp::~ArkSystemPropertiesAdapterCToCpp() {}

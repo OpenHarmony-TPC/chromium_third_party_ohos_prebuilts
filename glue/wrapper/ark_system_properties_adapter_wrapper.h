@@ -56,6 +56,10 @@ class ArkSystemPropertiesAdapterWrapper
 
   int32_t GetFlowBufMaxFd() override;
 
+  bool GetOOPGPUEnable() override;
+
+  void SetOOPGPUDisable() override;
+
  private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;
 };
