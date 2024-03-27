@@ -60,4 +60,9 @@ void ResSchedClientAdapter::ReportNWebInit(ResSchedStatusAdapter statusAdapter,
       (int32_t)statusAdapter, nweb_id);
 }
 
+void ResSchedClientAdapter::ReportRenderProcessStatus(ResSchedStatusAdapter statusAdapter,
+                                           pid_t pid) {
+  return OHOS::ArkWeb::ArkResSchedClientAdapter::ReportRenderProcessStatus(
+      (int32_t)statusAdapter, pid);
+}
 }  // namespace OHOS::NWeb

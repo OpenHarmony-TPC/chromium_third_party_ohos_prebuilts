@@ -28,6 +28,8 @@ static ark_res_sched_client_adapter_report_window_id func_report_window_id =
     nullptr;
 static ark_res_sched_client_adapter_report_nweb_init func_report_nweb_init =
     nullptr;
+static ark_res_sched_client_adapter_report_render_process_status func_report_render_process_status =
+    nullptr;
 
 namespace OHOS::ArkWeb {
 
@@ -118,6 +120,20 @@ void ArkResSchedClientAdapter::ReportNWebInit(int32_t statusAdapter,
   }
 
   func_report_nweb_init(statusAdapter, nweb_id);
+}
+
+ARK_WEB_NO_SANITIZE
+void ArkResSchedClientAdapter::ReportRenderProcessStatus(int32_t statusAdapter,
+                                              pid_t pid) {
+  ARK_WEB_CTOCPP_DV_LOG();
+
+  if (!OpenAndSymIfNeed(
+          func_report_render_process_status,
+          "ark_res_sched_client_adapter_report_render_process_status_static")) {
+    return;
+  }
+
+  func_report_render_process_status(statusAdapter, pid);
 }
 
 ArkResSchedClientAdapterCToCpp::ArkResSchedClientAdapterCToCpp() {}
