@@ -30,6 +30,10 @@ static ark_res_sched_client_adapter_report_nweb_init func_report_nweb_init =
     nullptr;
 static ark_res_sched_client_adapter_report_render_process_status func_report_render_process_status =
     nullptr;
+static ark_res_sched_client_adapter_report_screen_capture func_report_screen_capture =
+    nullptr;
+static ark_res_sched_client_adapter_report_video_playing func_report_video_playing =
+    nullptr;
 
 namespace OHOS::ArkWeb {
 
@@ -134,6 +138,33 @@ void ArkResSchedClientAdapter::ReportRenderProcessStatus(int32_t statusAdapter,
   }
 
   func_report_render_process_status(statusAdapter, pid);
+}
+
+bool ArkResSchedClientAdapter::ReportScreenCapture(int32_t statusAdapter,
+                                               pid_t pid) {
+  ARK_WEB_CTOCPP_DV_LOG();
+
+  if (!OpenAndSymIfNeed(
+          func_report_screen_capture,
+          "ark_res_sched_client_adapter_report_screen_capture_static")) {
+    return false;
+  }
+
+  return func_report_screen_capture(statusAdapter, pid);
+}
+
+ARK_WEB_NO_SANITIZE
+bool ArkResSchedClientAdapter::ReportVideoPlaying(int32_t statusAdapter,
+                                               pid_t pid) {
+  ARK_WEB_CTOCPP_DV_LOG();
+
+  if (!OpenAndSymIfNeed(
+          func_report_video_playing,
+          "ark_res_sched_client_adapter_report_video_playing_static")) {
+    return false;
+  }
+
+  return func_report_video_playing(statusAdapter, pid);
 }
 
 ArkResSchedClientAdapterCToCpp::ArkResSchedClientAdapterCToCpp() {}

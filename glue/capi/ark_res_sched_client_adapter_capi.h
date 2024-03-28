@@ -58,6 +58,12 @@ typedef void (*ark_res_sched_client_adapter_report_render_process_status)(
     int32_t statusAdapter,
     pid_t pid);
 
+typedef bool (*ark_res_sched_client_adapter_report_screen_capture)(
+    int32_t statusAdapter,
+    pid_t pid);
+typedef bool (*ark_res_sched_client_adapter_report_video_playing)(
+    int32_t statusAdapter,
+    pid_t pid);
 #ifdef __cplusplus
 }
 #endif
