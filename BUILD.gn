@@ -466,7 +466,7 @@ sources += [
   "glue/impl/ark_mmi_listener_adapter_impl.cc",
 ]
 
-  defines = [ "OHOS_GLUE_DEBUG", "OHOS_NWEB" ]
+  defines = [ "OHOS_NWEB" ]
 
   deps = [ "//ohos_glue:ohos_base_glue_source" ]
 }
