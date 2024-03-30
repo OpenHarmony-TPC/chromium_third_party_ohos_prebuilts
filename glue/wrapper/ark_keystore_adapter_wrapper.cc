@@ -48,7 +48,7 @@ std::string ArkKeystoreAdapterWrapper::DecryptKey(
 
   ArkWebString ark_alias = ArkWebStringClassToStruct(alias);
   ArkWebString ark_encryptedData = ArkWebStringClassToStruct(encryptedData);
-  ArkWebString ark_result = ctocpp_->EncryptKey(ark_alias, ark_encryptedData);
+  ArkWebString ark_result = ctocpp_->DecryptKey(ark_alias, ark_encryptedData);
 
   std::string result = ArkWebStringStructToClass(ark_result);
   ArkWebStringStructRelease(ark_alias);
