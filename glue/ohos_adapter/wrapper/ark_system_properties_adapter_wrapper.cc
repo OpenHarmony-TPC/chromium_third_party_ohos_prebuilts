@@ -147,4 +147,16 @@ void ArkSystemPropertiesAdapterWrapper::SetOOPGPUDisable() {
   ctocpp_->SetOOPGPUDisable();
 }
 
+void ArkSystemPropertiesAdapterWrapper::AttachSysPropObserver(
+    NWeb::PropertiesKey key,
+    NWeb::SystemPropertiesObserver* observer) {
+    ctocpp_->AttachSysPropObserver((int32_t)key, observer);
+}
+
+void ArkSystemPropertiesAdapterWrapper::DetachSysPropObserver(
+    NWeb::PropertiesKey key,
+    NWeb::SystemPropertiesObserver* observer) {
+    ctocpp_->DetachSysPropObserver((int32_t)key, observer);
+}
+
 }  // namespace OHOS::ArkWeb

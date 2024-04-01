@@ -60,6 +60,12 @@ class ArkSystemPropertiesAdapterWrapper
 
   void SetOOPGPUDisable() override;
 
+  void AttachSysPropObserver(NWeb::PropertiesKey,
+                             NWeb::SystemPropertiesObserver* observer) override;
+
+  void DetachSysPropObserver(NWeb::PropertiesKey,
+                             NWeb::SystemPropertiesObserver* observer) override;
+
  private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;
 };
