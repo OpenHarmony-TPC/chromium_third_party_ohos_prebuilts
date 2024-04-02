@@ -147,4 +147,10 @@ void ArkSystemPropertiesAdapterWrapper::SetOOPGPUDisable() {
   ctocpp_->SetOOPGPUDisable();
 }
 
+bool ArkSystemPropertiesAdapterWrapper::GetBoolParameter(const std::string& key, bool defaultValue) {
+  ArkWebString str = ArkWebStringClassToStruct(key);
+  bool result = ctocpp_->GetBoolParameter(str, defaultValue);
+  ArkWebStringStructRelease(str);
+  return result;
+}
 }  // namespace OHOS::ArkWeb

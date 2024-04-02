@@ -65,6 +65,8 @@ public:
     virtual bool GetOOPGPUEnable() = 0;
 
     virtual void SetOOPGPUDisable() = 0;
+
+    virtual bool GetBoolParameter(const std::string& key, bool defaultValue) = 0;
 };
 
 }  // namespace OHOS::NWeb

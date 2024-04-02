@@ -77,6 +77,10 @@ typedef struct _ark_system_properties_adapter_t {
 
   void(ARK_WEB_CALLBACK *set_oopgpudisable)(
       struct _ark_system_properties_adapter_t *self);
+
+  bool(ARK_WEB_CALLBACK *get_bool_parameter)(
+      struct _ark_system_properties_adapter_t *self, ArkWebString key,
+      bool defaultValue);
 } ark_system_properties_adapter_t;
 
 #ifdef __cplusplus

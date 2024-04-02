@@ -232,6 +232,19 @@ void ArkSystemPropertiesAdapterCToCpp::SetOOPGPUDisable() {
   _struct->set_oopgpudisable(_struct);
 }
 
+ARK_WEB_NO_SANITIZE
+bool ArkSystemPropertiesAdapterCToCpp::GetBoolParameter(ArkWebString key,
+                                                        bool defaultValue) {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_system_properties_adapter_t *_struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, false);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_bool_parameter, false);
+
+  // Execute
+  return _struct->get_bool_parameter(_struct, key, defaultValue);
+}
 ArkSystemPropertiesAdapterCToCpp::ArkSystemPropertiesAdapterCToCpp() {
 }
 

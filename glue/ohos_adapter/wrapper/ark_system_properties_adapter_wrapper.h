@@ -60,6 +60,7 @@ class ArkSystemPropertiesAdapterWrapper
 
   void SetOOPGPUDisable() override;
 
+  bool GetBoolParameter(const std::string& key, bool defaultValue) override;
  private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;
 };

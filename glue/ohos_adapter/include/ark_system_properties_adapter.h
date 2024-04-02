@@ -77,6 +77,9 @@ public:
 
   /*--ark web()--*/
   virtual void SetOOPGPUDisable() = 0;
+
+  /*--ark web()--*/
+  virtual bool GetBoolParameter(ArkWebString key, bool defaultValue) = 0;
 };
 
 } // namespace OHOS::ArkWeb

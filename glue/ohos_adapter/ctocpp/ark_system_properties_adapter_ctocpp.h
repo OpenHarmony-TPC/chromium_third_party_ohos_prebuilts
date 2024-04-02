@@ -65,6 +65,8 @@ public:
   bool GetOOPGPUEnable() override;
 
   void SetOOPGPUDisable() override;
+
+  bool GetBoolParameter(ArkWebString key, bool defaultValue) override;
 };
 
 } // namespace OHOS::ArkWeb
