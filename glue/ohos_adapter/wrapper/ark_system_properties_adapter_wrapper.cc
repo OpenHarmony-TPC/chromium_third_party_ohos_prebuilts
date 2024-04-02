@@ -71,11 +71,11 @@ bool ArkSystemPropertiesAdapterWrapper::GetWebOptimizationValue() {
   return ctocpp_->GetWebOptimizationValue();
 }
 
-bool ArkSystemPropertiesAdapterWrapper::GetLockdownModeStatus() {
+bool ArkSystemPropertiesAdapterWrapper::IsAdvancedSecurityMode() {
   if (!ctocpp_) {
     return false;
   }
-  return ctocpp_->GetLockdownModeStatus();
+  return ctocpp_->IsAdvancedSecurityMode();
 }
 
 std::string ArkSystemPropertiesAdapterWrapper::GetUserAgentOSName() {
