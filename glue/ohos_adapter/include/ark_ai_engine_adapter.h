@@ -21,16 +21,16 @@
 
 namespace OHOS::ArkWeb {
 
-/*--web engine(source=library)--*/
+/*--ark web(source=library)--*/
 class ArkAiEngineAdapter : public virtual ArkWebBaseRefCounted {
 public:
-  /*--web engine()--*/
+  /*--ark web()--*/
   virtual ArkWebCharVector GetWordSelection(const ArkWebString &text, int8_t offset) = 0;
 
 protected:
-  /*--web engine()--*/
+  /*--ark web()--*/
   ArkAiEngineAdapter() = default;
-  /*--web engine()--*/
+  /*--ark web()--*/
   virtual ~ArkAiEngineAdapter() = default;
 };
 } // namespace OHOS::ArkWeb
