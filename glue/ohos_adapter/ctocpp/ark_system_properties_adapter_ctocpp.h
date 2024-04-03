@@ -65,6 +65,12 @@ public:
   bool GetOOPGPUEnable() override;
 
   void SetOOPGPUDisable() override;
+
+  void AttachSysPropObserver(int32_t key,
+                             ArkSystemPropertiesObserver* observer) override;
+
+  void DetachSysPropObserver(int32_t key,
+                             ArkSystemPropertiesObserver* observer) override;
 };
 
 } // namespace OHOS::ArkWeb
