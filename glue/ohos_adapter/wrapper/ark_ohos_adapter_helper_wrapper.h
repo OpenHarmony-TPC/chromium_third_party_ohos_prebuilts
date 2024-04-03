@@ -118,6 +118,8 @@ class ArkOhosAdapterHelperWrapper : public NWeb::OhosAdapterHelper {
 
   std::unique_ptr<NWeb::FlowbufferAdapter> CreateFlowbufferAdapter() override;
 
+  NWeb::AiEngineAdapter& GetAiEngineAdapterInstance() override;
+
  private:
   ArkWebRefPtr<ArkOhosAdapterHelper> ctocpp_;
 };

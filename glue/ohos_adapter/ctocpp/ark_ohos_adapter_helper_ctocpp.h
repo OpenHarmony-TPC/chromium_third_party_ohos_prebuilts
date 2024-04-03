@@ -119,6 +119,8 @@ public:
   ArkWebRefPtr<ArkMediaCodecListAdapter> GetMediaCodecListAdapter() override;
 
   ArkWebRefPtr<ArkFlowbufferAdapter> CreateFlowbufferAdapter() override;
+
+  ArkWebRefPtr<ArkAiEngineAdapter> GetAiEngineAdapterInstance() override;
 };
 
 } // namespace OHOS::ArkWeb
