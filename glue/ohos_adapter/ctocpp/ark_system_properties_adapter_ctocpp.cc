@@ -234,34 +234,30 @@ void ArkSystemPropertiesAdapterCToCpp::SetOOPGPUDisable() {
 
 ARK_WEB_NO_SANITIZE
 void ArkSystemPropertiesAdapterCToCpp::AttachSysPropObserver(int32_t key,
-                                                             ArkSystemPropertiesObserver* observer) {
+                                                             void *observer) {
   ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
 
-  ark_system_properties_adapter_t* _struct = GetStruct();
+  ark_system_properties_adapter_t *_struct = GetStruct();
   ARK_WEB_CTOCPP_CHECK_PARAM(_struct, );
 
   ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, attach_sys_prop_observer, );
 
   // Execute
-  _struct->attach_sys_prop_observer(_struct,
-      key,
-      observer);
+  _struct->attach_sys_prop_observer(_struct, key, observer);
 }
 
 ARK_WEB_NO_SANITIZE
 void ArkSystemPropertiesAdapterCToCpp::DetachSysPropObserver(int32_t key,
-                                                             ArkSystemPropertiesObserver* observer) {
+                                                             void *observer) {
   ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
 
-  ark_system_properties_adapter_t* _struct = GetStruct();
+  ark_system_properties_adapter_t *_struct = GetStruct();
   ARK_WEB_CTOCPP_CHECK_PARAM(_struct, );
 
   ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, detach_sys_prop_observer, );
 
   // Execute
-  _struct->detach_sys_prop_observer(_struct,
-      key,
-      observer);
+  _struct->detach_sys_prop_observer(_struct, key, observer);
 }
 
 ArkSystemPropertiesAdapterCToCpp::ArkSystemPropertiesAdapterCToCpp() {
