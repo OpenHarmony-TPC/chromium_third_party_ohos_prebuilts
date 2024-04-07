@@ -232,6 +232,7 @@ void ArkSystemPropertiesAdapterCToCpp::SetOOPGPUDisable() {
   _struct->set_oopgpudisable(_struct);
 }
 
+ARK_WEB_NO_SANITIZE
 void ArkSystemPropertiesAdapterCToCpp::AttachSysPropObserver(int32_t key,
                                                              ArkSystemPropertiesObserver* observer) {
   ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
