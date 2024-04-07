@@ -40,7 +40,7 @@ class ArkSystemPropertiesAdapterWrapper
 
   bool GetWebOptimizationValue() override;
 
-  bool GetLockdownModeStatus() override;
+  bool IsAdvancedSecurityMode() override;
 
   std::string GetUserAgentOSName() override;
 
@@ -60,6 +60,12 @@ class ArkSystemPropertiesAdapterWrapper
 
   void SetOOPGPUDisable() override;
 
+  void AttachSysPropObserver(NWeb::PropertiesKey,
+                             NWeb::SystemPropertiesObserver* observer) override;
+
+  void DetachSysPropObserver(NWeb::PropertiesKey,
+                             NWeb::SystemPropertiesObserver* observer) override;
+                             
   bool GetBoolParameter(const std::string& key, bool defaultValue) override;
  private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;

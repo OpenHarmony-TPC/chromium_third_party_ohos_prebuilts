@@ -46,7 +46,7 @@ public:
 
   bool GetWebOptimizationValue() override;
 
-  bool GetLockdownModeStatus() override;
+  bool IsAdvancedSecurityMode() override;
 
   ArkWebString GetUserAgentOSName() override;
 
@@ -66,6 +66,11 @@ public:
 
   void SetOOPGPUDisable() override;
 
+  void AttachSysPropObserver(int32_t key,
+                             ArkSystemPropertiesObserver* observer) override;
+
+  void DetachSysPropObserver(int32_t key,
+                             ArkSystemPropertiesObserver* observer) override;
   bool GetBoolParameter(ArkWebString key, bool defaultValue) override;
 };
 

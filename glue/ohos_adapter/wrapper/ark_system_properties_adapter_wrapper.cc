@@ -71,11 +71,11 @@ bool ArkSystemPropertiesAdapterWrapper::GetWebOptimizationValue() {
   return ctocpp_->GetWebOptimizationValue();
 }
 
-bool ArkSystemPropertiesAdapterWrapper::GetLockdownModeStatus() {
+bool ArkSystemPropertiesAdapterWrapper::IsAdvancedSecurityMode() {
   if (!ctocpp_) {
     return false;
   }
-  return ctocpp_->GetLockdownModeStatus();
+  return ctocpp_->IsAdvancedSecurityMode();
 }
 
 std::string ArkSystemPropertiesAdapterWrapper::GetUserAgentOSName() {
@@ -145,6 +145,18 @@ void ArkSystemPropertiesAdapterWrapper::SetOOPGPUDisable() {
     return;
   }
   ctocpp_->SetOOPGPUDisable();
+}
+
+void ArkSystemPropertiesAdapterWrapper::AttachSysPropObserver(
+    NWeb::PropertiesKey key,
+    NWeb::SystemPropertiesObserver* observer) {
+    ctocpp_->AttachSysPropObserver((int32_t)key, observer);
+}
+
+void ArkSystemPropertiesAdapterWrapper::DetachSysPropObserver(
+    NWeb::PropertiesKey key,
+    NWeb::SystemPropertiesObserver* observer) {
+    ctocpp_->DetachSysPropObserver((int32_t)key, observer);
 }
 
 bool ArkSystemPropertiesAdapterWrapper::GetBoolParameter(const std::string& key, bool defaultValue) {
