@@ -15,7 +15,7 @@
 
 #include "ark_lib_nweb_ohos_adapter_so_handler.h"
 
-#ifdef defined(__aarch64__) || defined(__x86_64__)
+#if defined(__aarch64__) || defined(__x86_64__)
 const char* LIB_NWEB_OHOS_ADAPTER_SO_PATH =
     "/system/lib64/platformsdk/libnweb_ohos_adapter.z.so";
 #else

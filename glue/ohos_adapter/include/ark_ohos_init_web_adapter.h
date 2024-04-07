@@ -20,9 +20,6 @@
 
 #include "base/include/ark_web_base_ref_counted.h"
 #include "base/include/ark_web_types.h"
-#include "ohos_init_web_adapter.h"
-
-using ArkWebRunInitedCallback = OHOS::NWeb::WebRunInitedCallback;
 
 namespace OHOS::ArkWeb {
 
@@ -36,10 +33,10 @@ public:
   virtual ~ArkOhosInitWebAdapter() = default;
 
   /*--ark web()--*/
-  virtual ArkWebRunInitedCallback* GetRunWebInitedCallback() = 0;
+  virtual void *GetRunWebInitedCallback() = 0;
 
   /*--ark web()--*/
-  virtual void SetRunWebInitedCallback(ArkWebRunInitedCallback *callback) = 0;
+  virtual void SetRunWebInitedCallback(void *callback) = 0;
 };
 } // namespace OHOS::ArkWeb
 

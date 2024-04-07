@@ -19,25 +19,24 @@
 namespace OHOS::ArkWeb {
 
 ARK_WEB_NO_SANITIZE
-ArkWebRunInitedCallback*
-ArkOhosInitWebAdapterCToCpp::GetRunWebInitedCallback() {
+void *ArkOhosInitWebAdapterCToCpp::GetRunWebInitedCallback() {
   ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
 
-  ark_ohos_init_web_adapter_t* _struct = GetStruct();
-  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, NULL);
+  ark_ohos_init_web_adapter_t *_struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, nullptr);
 
-  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_run_web_inited_callback, NULL);
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_run_web_inited_callback,
+                                   nullptr);
 
   // Execute
   return _struct->get_run_web_inited_callback(_struct);
 }
 
 ARK_WEB_NO_SANITIZE
-void ArkOhosInitWebAdapterCToCpp::SetRunWebInitedCallback(
-    ArkWebRunInitedCallback* callback) {
+void ArkOhosInitWebAdapterCToCpp::SetRunWebInitedCallback(void *callback) {
   ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
 
-  ark_ohos_init_web_adapter_t* _struct = GetStruct();
+  ark_ohos_init_web_adapter_t *_struct = GetStruct();
   ARK_WEB_CTOCPP_CHECK_PARAM(_struct, );
 
   ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, set_run_web_inited_callback, );
@@ -46,9 +45,11 @@ void ArkOhosInitWebAdapterCToCpp::SetRunWebInitedCallback(
   _struct->set_run_web_inited_callback(_struct, callback);
 }
 
-ArkOhosInitWebAdapterCToCpp::ArkOhosInitWebAdapterCToCpp() {}
+ArkOhosInitWebAdapterCToCpp::ArkOhosInitWebAdapterCToCpp() {
+}
 
-ArkOhosInitWebAdapterCToCpp::~ArkOhosInitWebAdapterCToCpp() {}
+ArkOhosInitWebAdapterCToCpp::~ArkOhosInitWebAdapterCToCpp() {
+}
 
 template <>
 ArkWebBridgeType

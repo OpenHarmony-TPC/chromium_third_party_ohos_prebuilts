@@ -19,6 +19,7 @@
 #pragma once
 
 #include "include/ark_ohos_init_web_adapter.h"
+#include "ohos_init_web_adapter.h"
 
 namespace OHOS::ArkWeb {
 
