@@ -34,9 +34,9 @@ public:
   virtual ~ArkOhosInitWebAdapterCToCpp();
 
   // ArkOhosInitWebAdapter methods.
-  ArkWebRunInitedCallback* GetRunWebInitedCallback() override;
+  void *GetRunWebInitedCallback() override;
 
-  void SetRunWebInitedCallback(ArkWebRunInitedCallback* callback) override;
+  void SetRunWebInitedCallback(void *callback) override;
 };
 
 } // namespace OHOS::ArkWeb

@@ -19,7 +19,6 @@
 
 #include "base/capi/ark_web_base_ref_counted_capi.h"
 #include "base/include/ark_web_types.h"
-#include "ohos_init_web_adapter.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,13 +30,11 @@ typedef struct _ark_ohos_init_web_adapter_t {
    */
   ark_web_base_ref_counted_t base;
 
-  OHOS::NWeb::WebRunInitedCallback*(
-      ARK_WEB_CALLBACK* get_run_web_inited_callback)(
-      struct _ark_ohos_init_web_adapter_t* self);
+  void *(ARK_WEB_CALLBACK *get_run_web_inited_callback)(
+      struct _ark_ohos_init_web_adapter_t *self);
 
-  void(ARK_WEB_CALLBACK* set_run_web_inited_callback)(
-      struct _ark_ohos_init_web_adapter_t* self,
-      OHOS::NWeb::WebRunInitedCallback* callback);
+  void(ARK_WEB_CALLBACK *set_run_web_inited_callback)(
+      struct _ark_ohos_init_web_adapter_t *self, void *callback);
 } ark_ohos_init_web_adapter_t;
 
 #ifdef __cplusplus

@@ -23,12 +23,12 @@ ArkOhosInitWebAdapterWrapper::ArkOhosInitWebAdapterWrapper(
 
 NWeb::WebRunInitedCallback*
 ArkOhosInitWebAdapterWrapper::GetRunWebInitedCallback() {
-  return ctocpp_->GetRunWebInitedCallback();
+  return (NWeb::WebRunInitedCallback*)ctocpp_->GetRunWebInitedCallback();
 }
 
 void ArkOhosInitWebAdapterWrapper::SetRunWebInitedCallback(
     NWeb::WebRunInitedCallback* callback) {
-  ctocpp_->SetRunWebInitedCallback(callback);
+  ctocpp_->SetRunWebInitedCallback((void*)callback);
 }
 
 }  // namespace OHOS::ArkWeb
