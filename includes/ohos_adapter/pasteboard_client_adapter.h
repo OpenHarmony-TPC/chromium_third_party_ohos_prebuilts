@@ -20,8 +20,6 @@
 #include <memory>
 #include <vector>
 
-#include "ui/base/clipboard/clipboard.h"
-
 namespace OHOS::NWeb {
 enum class ClipBoardImageColorType {
     COLOR_TYPE_RGBA_8888,
@@ -34,6 +32,13 @@ enum class ClipBoardImageAlphaType {
     ALPHA_TYPE_PREMULTIPLIED,
     ALPHA_TYPE_POSTMULTIPLIED,
     ALPHA_TYPE_UNKNOWN
+};
+
+enum class CopyOptionMode {
+    NONE = 0,
+    IN_APP = 1,
+    LOCAL_DEVICE = 2,
+    CROSS_DEVICE = 3
 };
 
 class ClipBoardImageDataAdapter {
@@ -75,7 +80,6 @@ class PasteDataRecordAdapter;
 class PasteDataAdapter;
 using PasteRecordVector = std::vector<std::shared_ptr<PasteDataRecordAdapter>>;
 using PasteCustomData = std::map<std::string, std::vector<uint8_t>>;
-using CopyOptionMode = ui::CopyOptionMode;
 
 class PasteboardObserverAdapter {
 public:
