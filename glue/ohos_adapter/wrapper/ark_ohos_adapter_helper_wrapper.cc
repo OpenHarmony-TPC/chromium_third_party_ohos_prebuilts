@@ -16,6 +16,7 @@
 #include "ark_ohos_adapter_helper_wrapper.h"
 #include "ark_aafwk_app_mgr_client_adapter_wrapper.h"
 #include "ark_access_token_adapter_wrapper.h"
+#include "ark_ai_engine_adapter_wrapper.h"
 #include "ark_audio_capturer_adapter_wrapper.h"
 #include "ark_audio_renderer_adapter_wrapper.h"
 #include "ark_audio_system_manager_adapter_wrapper.h"
@@ -446,6 +447,13 @@ ArkOhosAdapterHelperWrapper::CreateFlowbufferAdapter() {
   }
 
   return std::make_unique<ArkFlowbufferAdapterWrapper>(adapter);
+}
+
+NWeb::AiEngineAdapter&
+ArkOhosAdapterHelperWrapper::GetAiEngineAdapterInstance() {
+  static ArkAiEngineAdapterWrapper instance(
+      ctocpp_->GetAiEngineAdapterInstance());
+  return instance;
 }
 
 }  // namespace OHOS::ArkWeb
