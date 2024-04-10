@@ -159,4 +159,10 @@ void ArkSystemPropertiesAdapterWrapper::DetachSysPropObserver(
   ctocpp_->DetachSysPropObserver((int32_t)key, (void*)observer);
 }
 
+bool ArkSystemPropertiesAdapterWrapper::GetBoolParameter(const std::string& key, bool defaultValue) {
+  ArkWebString str = ArkWebStringClassToStruct(key);
+  bool result = ctocpp_->GetBoolParameter(str, defaultValue);
+  ArkWebStringStructRelease(str);
+  return result;
+}
 }  // namespace OHOS::ArkWeb

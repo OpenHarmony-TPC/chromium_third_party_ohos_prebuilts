@@ -69,6 +69,8 @@ public:
   void AttachSysPropObserver(int32_t key, void *observer) override;
 
   void DetachSysPropObserver(int32_t key, void *observer) override;
+
+  bool GetBoolParameter(ArkWebString key, bool defaultValue) override;
 };
 
 } // namespace OHOS::ArkWeb

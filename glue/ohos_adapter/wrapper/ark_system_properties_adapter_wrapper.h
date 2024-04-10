@@ -65,7 +65,8 @@ class ArkSystemPropertiesAdapterWrapper
 
   void DetachSysPropObserver(NWeb::PropertiesKey,
                              NWeb::SystemPropertiesObserver* observer) override;
-
+                             
+  bool GetBoolParameter(const std::string& key, bool defaultValue) override;
  private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;
 };
