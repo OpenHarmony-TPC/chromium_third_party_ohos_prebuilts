@@ -26,6 +26,8 @@ using ArkResSchedReportNwebInit = void (*)(int32_t, int32_t);
 using ArkResSchedReportRenderProcessStatus = void (*)(int32_t, pid_t);
 using ArkResSchedReportScreenCapture = bool (*)(int32_t, pid_t);
 using ArkResSchedReportVideoPlaying = bool (*)(int32_t, pid_t);
+using ArkResSchedReportProcessInUse = void (*)(pid_t);
+using ArkResSchedReportSiteIsolationMode = void (*)(bool);
 
 static ArkResSchedReportKeyThreadFunc func_report_key_thread = nullptr;
 static ArkResSchedReportWindowStatus func_report_window_status = nullptr;
@@ -36,6 +38,8 @@ static ArkResSchedReportNwebInit func_report_nweb_init = nullptr;
 static ArkResSchedReportRenderProcessStatus func_report_render_process_status = nullptr;
 static ArkResSchedReportScreenCapture func_report_screen_capture = nullptr;
 static ArkResSchedReportVideoPlaying func_report_video_playing = nullptr;
+static ArkResSchedReportProcessInUse func_report_process_in_use = nullptr;
+static ArkResSchedReportSiteIsolationMode func_report_site_isolation_mode = nullptr;
 
 namespace OHOS::ArkWeb {
 
@@ -173,6 +177,34 @@ bool ArkResSchedClientAdapter::ReportVideoPlaying(int32_t statusAdapter,
   }
 
   return func_report_video_playing(statusAdapter, pid);
+}
+
+ARK_WEB_NO_SANITIZE
+void ArkResSchedClientAdapter::ReportProcessInUse(pid_t pid) {
+  ARK_WEB_CTOCPP_DV_LOG();
+
+  if (!OpenAndSymIfNeed(
+          func_report_process_in_use,
+          "ark_res_sched_client_adapter_report_process_in_use_static")) {
+    ARK_WEB_CTOCPP_ERROR_LOG("cannot find symbol ReportProcessInUse");
+    return;
+  }
+
+  func_report_process_in_use(pid);
+}
+
+ARK_WEB_NO_SANITIZE
+void ArkResSchedClientAdapter::ReportSiteIsolationMode(bool mode) {
+  ARK_WEB_CTOCPP_DV_LOG();
+
+  if (!OpenAndSymIfNeed(
+          func_report_site_isolation_mode,
+          "ark_res_sched_client_adapter_report_site_isolation_mode_static")) {
+    ARK_WEB_CTOCPP_ERROR_LOG("cannot find symbol ReportSiteIsolationMode");
+    return;
+  }
+
+  func_report_site_isolation_mode(mode);
 }
 
 ArkResSchedClientAdapterCToCpp::ArkResSchedClientAdapterCToCpp() {

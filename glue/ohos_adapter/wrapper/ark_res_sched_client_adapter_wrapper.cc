@@ -77,4 +77,12 @@ bool ResSchedClientAdapter::ReportVideoPlaying(ResSchedStatusAdapter statusAdapt
   return OHOS::ArkWeb::ArkResSchedClientAdapter::ReportVideoPlaying(
       (int32_t)statusAdapter, pid);
 }
+
+void ResSchedClientAdapter::ReportProcessInUse(pid_t pid) {
+  OHOS::ArkWeb::ArkResSchedClientAdapter::ReportProcessInUse(pid);
+}
+
+void ResSchedClientAdapter::ReportSiteIsolationMode(bool mode) {
+  OHOS::ArkWeb::ArkResSchedClientAdapter::ReportSiteIsolationMode(mode);
+}
 }  // namespace OHOS::NWeb
