@@ -38,6 +38,7 @@
 #include "ark_iconsumer_surface_adapter_wrapper.h"
 #include "ark_imfadapter_wrapper.h"
 #include "ark_keystore_adapter_wrapper.h"
+#include "ark_media_avsession_adapter_wrapper.h"
 #include "ark_media_codec_decoder_adapter_wrapper.h"
 #include "ark_media_codec_encoder_adapter_wrapper.h"
 #include "ark_media_codec_list_adapter_wrapper.h"
@@ -454,6 +455,18 @@ ArkOhosAdapterHelperWrapper::GetAiEngineAdapterInstance() {
   static ArkAiEngineAdapterWrapper instance(
       ctocpp_->GetAiEngineAdapterInstance());
   return instance;
+}
+
+std::unique_ptr<NWeb::MediaAVSessionAdapter>
+ArkOhosAdapterHelperWrapper::CreateMediaAVSessionAdapter() {
+  ArkWebRefPtr<ArkMediaAVSessionAdapter> adapter =
+      ctocpp_->CreateMediaAVSessionAdapter();
+
+  if (CHECK_REF_PTR_IS_NULL(adapter)) {
+    return nullptr;
+  }
+
+  return std::make_unique<ArkMediaAVSessionAdapterWrapper>(adapter);
 }
 
 }  // namespace OHOS::ArkWeb

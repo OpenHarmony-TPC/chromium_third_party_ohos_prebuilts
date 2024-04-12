@@ -35,6 +35,7 @@
 #include "ohos_adapter/ctocpp/ark_iconsumer_surface_adapter_ctocpp.h"
 #include "ohos_adapter/ctocpp/ark_imfadapter_ctocpp.h"
 #include "ohos_adapter/ctocpp/ark_keystore_adapter_ctocpp.h"
+#include "ohos_adapter/ctocpp/ark_media_avsession_adapter_ctocpp.h"
 #include "ohos_adapter/ctocpp/ark_media_codec_adapter_ctocpp.h"
 #include "ohos_adapter/ctocpp/ark_media_codec_decoder_adapter_ctocpp.h"
 #include "ohos_adapter/ctocpp/ark_media_codec_list_adapter_ctocpp.h"
@@ -810,6 +811,25 @@ ArkOhosAdapterHelperCToCpp::GetAiEngineAdapterInstance() {
 
   // Return type: refptr_same
   return ArkAiEngineAdapterCToCpp::Invert(_retval);
+}
+
+ARK_WEB_NO_SANITIZE
+ArkWebRefPtr<ArkMediaAVSessionAdapter>
+ArkOhosAdapterHelperCToCpp::CreateMediaAVSessionAdapter() {
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_ohos_adapter_helper_t *_struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, nullptr);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, create_media_avsession_adapter,
+                                   nullptr);
+
+  // Execute
+  ark_media_avsession_adapter_t *_retval =
+      _struct->create_media_avsession_adapter(_struct);
+
+  // Return type: refptr_same
+  return ArkMediaAVSessionAdapterCToCpp::Invert(_retval);
 }
 
 ArkOhosAdapterHelperCToCpp::ArkOhosAdapterHelperCToCpp() {

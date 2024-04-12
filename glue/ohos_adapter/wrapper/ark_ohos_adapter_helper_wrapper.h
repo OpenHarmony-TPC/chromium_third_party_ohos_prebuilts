@@ -120,6 +120,9 @@ class ArkOhosAdapterHelperWrapper : public NWeb::OhosAdapterHelper {
 
   NWeb::AiEngineAdapter& GetAiEngineAdapterInstance() override;
 
+  std::unique_ptr<NWeb::MediaAVSessionAdapter> CreateMediaAVSessionAdapter()
+      override;
+
  private:
   ArkWebRefPtr<ArkOhosAdapterHelper> ctocpp_;
 };

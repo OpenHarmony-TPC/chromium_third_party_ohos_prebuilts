@@ -68,6 +68,7 @@ sources = [
   "glue/ohos_adapter/include/ark_imf_adapter.h",
   "glue/ohos_adapter/include/ark_hisysevent_adapter.h",
   "glue/ohos_adapter/include/ark_mmi_adapter.h",
+  "glue/ohos_adapter/include/ark_media_avsession_adapter.h",
 ]
 
 #capi
@@ -113,6 +114,7 @@ sources += [
   "glue/ohos_adapter/capi/ark_imf_adapter_capi.h",
   "glue/ohos_adapter/capi/ark_hisysevent_adapter_capi.h",
   "glue/ohos_adapter/capi/ark_mmi_adapter_capi.h",
+  "glue/ohos_adapter/capi/ark_media_avsession_adapter_capi.h",
 ]
 
 #ctocpp
@@ -267,6 +269,8 @@ sources += [
   "glue/ohos_adapter/ctocpp/ark_ohos_resource_adapter_ctocpp.cc",
   "glue/ohos_adapter/ctocpp/ark_mmiadapter_ctocpp.h",
   "glue/ohos_adapter/ctocpp/ark_mmiadapter_ctocpp.cc",
+  "glue/ohos_adapter/ctocpp/ark_media_avsession_adapter_ctocpp.h",
+  "glue/ohos_adapter/ctocpp/ark_media_avsession_adapter_ctocpp.cc",
 ]
 
 #cpptoc
@@ -369,6 +373,12 @@ sources += [
    "glue/ohos_adapter/cpptoc/ark_mmiinput_listener_adapter_cpptoc.cc",
    "glue/ohos_adapter/cpptoc/ark_mmilistener_adapter_cpptoc.h",
    "glue/ohos_adapter/cpptoc/ark_mmilistener_adapter_cpptoc.cc",
+   "glue/ohos_adapter/cpptoc/ark_media_avsession_callback_adapter_cpptoc.h",
+   "glue/ohos_adapter/cpptoc/ark_media_avsession_callback_adapter_cpptoc.cc",
+   "glue/ohos_adapter/cpptoc/ark_media_avsession_metadata_adapter_cpptoc.h",
+   "glue/ohos_adapter/cpptoc/ark_media_avsession_metadata_adapter_cpptoc.cc",
+   "glue/ohos_adapter/cpptoc/ark_media_avsession_position_adapter_cpptoc.h",
+   "glue/ohos_adapter/cpptoc/ark_media_avsession_position_adapter_cpptoc.cc",
 ]
 
 #wrapper
@@ -511,6 +521,8 @@ sources += [
   "glue/ohos_adapter/wrapper/ark_paste_data_adapter_wrapper.cc",
   "glue/ohos_adapter/wrapper/ark_paste_data_record_adapter_wrapper.h",
   "glue/ohos_adapter/wrapper/ark_paste_data_record_adapter_wrapper.cc",
+  "glue/ohos_adapter/wrapper/ark_media_avsession_adapter_wrapper.h",
+  "glue/ohos_adapter/wrapper/ark_media_avsession_adapter_wrapper.cc",
 ]
 
 #impl
@@ -613,6 +625,12 @@ sources += [
   "glue/ohos_adapter/impl/ark_mmi_input_listener_adapter_impl.cc",
   "glue/ohos_adapter/impl/ark_mmi_listener_adapter_impl.h",
   "glue/ohos_adapter/impl/ark_mmi_listener_adapter_impl.cc",
+  "glue/ohos_adapter/impl/ark_media_avsession_callback_adapter_impl.h",
+  "glue/ohos_adapter/impl/ark_media_avsession_callback_adapter_impl.cc",
+  "glue/ohos_adapter/impl/ark_media_avsession_metadata_adapter_impl.h",
+  "glue/ohos_adapter/impl/ark_media_avsession_metadata_adapter_impl.cc",
+  "glue/ohos_adapter/impl/ark_media_avsession_position_adapter_impl.h",
+  "glue/ohos_adapter/impl/ark_media_avsession_position_adapter_impl.cc",
 ]
 
   defines = [ "OHOS_NWEB" ]
