@@ -47,4 +47,7 @@ OHOS::NWeb::OrientationType ArkDisplayAdapterWrapper::GetOrientation() {
   return (OHOS::NWeb::OrientationType)type;
 }
 
+int32_t ArkDisplayAdapterWrapper::GetDpi() {
+  return ctocpp_->GetDpi();
+}
 }  // namespace OHOS::ArkWeb

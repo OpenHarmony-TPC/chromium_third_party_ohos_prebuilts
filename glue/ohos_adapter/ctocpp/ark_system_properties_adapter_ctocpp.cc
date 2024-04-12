@@ -274,6 +274,21 @@ bool ArkSystemPropertiesAdapterCToCpp::GetBoolParameter(ArkWebString key,
   return _struct->get_bool_parameter(_struct, key, defaultValue);
 }
 
+ARK_WEB_NO_SANITIZE
+ArkFrameRateSettingAdapterVector ArkSystemPropertiesAdapterCToCpp::GetLTPOConfig(const ArkWebString& settingName)
+{
+  ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
+
+  ark_system_properties_adapter_t* _struct = GetStruct();
+  ARK_WEB_CTOCPP_CHECK_PARAM(_struct, ark_frame_rate_setting_adapter_vector_default);
+
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_ltpo_config,
+                                   ark_frame_rate_setting_adapter_vector_default);
+
+  // Execute
+  return _struct->get_ltpo_config(_struct, settingName);
+}
+
 ArkSystemPropertiesAdapterCToCpp::ArkSystemPropertiesAdapterCToCpp() {
 }
 

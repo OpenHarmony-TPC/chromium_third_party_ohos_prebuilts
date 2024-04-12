@@ -39,6 +39,7 @@ class ArkDisplayAdapterWrapper : public OHOS::NWeb::DisplayAdapter {
 
   OHOS::NWeb::OrientationType GetOrientation() override;
 
+  int32_t GetDpi() override;
  private:
   ArkWebRefPtr<ArkDisplayAdapter> ctocpp_;
 };
