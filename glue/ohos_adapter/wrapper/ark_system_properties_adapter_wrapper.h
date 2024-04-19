@@ -65,9 +65,11 @@ class ArkSystemPropertiesAdapterWrapper
 
   void DetachSysPropObserver(NWeb::PropertiesKey,
                              NWeb::SystemPropertiesObserver* observer) override;
-                             
+
   bool GetBoolParameter(const std::string& key, bool defaultValue) override;
- private:
+
+  std::vector<NWeb::FrameRateSetting> GetLTPOConfig(const std::string& settingName) override;
+private:
   ArkWebRefPtr<ArkSystemPropertiesAdapter> ctocpp_;
 };
 

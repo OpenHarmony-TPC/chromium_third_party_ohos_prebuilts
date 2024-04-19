@@ -38,7 +38,6 @@ class ArkDisplayManagerAdapterWrapper
   bool UnregisterDisplayListener(uint32_t id) override;
 
   bool IsDefaultPortrait() override;
-
  private:
   ArkWebRefPtr<ArkDisplayManagerAdapter> ctocpp_;
 };

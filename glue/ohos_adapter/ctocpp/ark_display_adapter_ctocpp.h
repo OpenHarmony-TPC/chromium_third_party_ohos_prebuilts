@@ -44,6 +44,8 @@ public:
   uint32_t GetRotation() override;
 
   uint32_t GetOrientation() override;
+
+  int32_t GetDpi() override;
 };
 
 } // namespace OHOS::ArkWeb
