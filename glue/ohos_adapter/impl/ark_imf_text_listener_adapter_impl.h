@@ -57,6 +57,11 @@ class ArkIMFTextListenerAdapterImpl : public ArkIMFTextListenerAdapter {
 
   ArkWebU16String GetRightTextOfCursor(int32_t number) override;
 
+  int32_t SetPreviewText(const ArkWebU16String& text, int32_t start, int32_t end) override;
+
+  void FinishTextPreview() override;
+
+  void SetNeedUnderLine(bool isNeedUnderline) override;
  private:
   std::shared_ptr<OHOS::NWeb::IMFTextListenerAdapter> real_;
 

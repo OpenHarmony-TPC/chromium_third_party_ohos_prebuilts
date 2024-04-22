@@ -95,4 +95,15 @@ ArkWebU16String ArkIMFTextListenerAdapterImpl::GetRightTextOfCursor(
   return ArkWebU16StringClassToStruct(str);
 }
 
+int32_t ArkIMFTextListenerAdapterImpl::SetPreviewText(const ArkWebU16String& text, int32_t start, int32_t end) {
+  return real_->SetPreviewText(ArkWebU16StringStructToClass(text), start, end);
+}
+
+void ArkIMFTextListenerAdapterImpl::FinishTextPreview() {
+  real_->FinishTextPreview();
+}
+
+void ArkIMFTextListenerAdapterImpl::SetNeedUnderLine(bool isNeedUnderline) {
+  real_->SetNeedUnderLine(isNeedUnderline);
+}
 }  // namespace OHOS::ArkWeb

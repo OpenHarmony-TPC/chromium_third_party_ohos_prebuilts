@@ -176,6 +176,38 @@ ark_imftext_listener_adapter_get_right_text_of_cursor(
       number);
 }
 
+int32_t ARK_WEB_CALLBACK ark_imftext_listener_adapter_set_preview_text(
+    struct _ark_imftext_listener_adapter_t *self, const ArkWebU16String *text,
+    int32_t start, int32_t end) {
+  ARK_WEB_CPPTOC_DV_LOG("capi struct is %{public}ld", (long)self);
+
+  ARK_WEB_CPPTOC_CHECK_PARAM(self, 0);
+
+  ARK_WEB_CPPTOC_CHECK_PARAM(text, 0);
+
+  // Execute
+  return ArkIMFTextListenerAdapterCppToC::Get(self)->SetPreviewText(*text,
+                                                                    start, end);
+}
+
+void ARK_WEB_CALLBACK ark_imftext_listener_adapter_finish_text_preview(
+    struct _ark_imftext_listener_adapter_t *self) {
+  ARK_WEB_CPPTOC_DV_LOG("capi struct is %{public}ld", (long)self);
+
+  ARK_WEB_CPPTOC_CHECK_PARAM(self, );
+
+  // Execute
+  ArkIMFTextListenerAdapterCppToC::Get(self)->FinishTextPreview();
+}
+void ARK_WEB_CALLBACK ark_imftext_listener_adapter_set_need_under_line(
+    struct _ark_imftext_listener_adapter_t *self, bool isNeedUnderline) {
+  ARK_WEB_CPPTOC_DV_LOG("capi struct is %{public}ld", (long)self);
+
+  ARK_WEB_CPPTOC_CHECK_PARAM(self, );
+
+  // Execute
+  ArkIMFTextListenerAdapterCppToC::Get(self)->SetNeedUnderLine(isNeedUnderline);
+}
 } // namespace
 
 ArkIMFTextListenerAdapterCppToC::ArkIMFTextListenerAdapterCppToC() {
@@ -202,6 +234,11 @@ ArkIMFTextListenerAdapterCppToC::ArkIMFTextListenerAdapterCppToC() {
       ark_imftext_listener_adapter_get_left_text_of_cursor;
   GetStruct()->get_right_text_of_cursor =
       ark_imftext_listener_adapter_get_right_text_of_cursor;
+  GetStruct()->set_preview_text = ark_imftext_listener_adapter_set_preview_text;
+  GetStruct()->finish_text_preview =
+      ark_imftext_listener_adapter_finish_text_preview;
+  GetStruct()->set_need_under_line =
+      ark_imftext_listener_adapter_set_need_under_line;
 }
 
 ArkIMFTextListenerAdapterCppToC::~ArkIMFTextListenerAdapterCppToC() {
