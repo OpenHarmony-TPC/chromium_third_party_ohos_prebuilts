@@ -88,7 +88,7 @@ public:
   /*--ark web()--*/
   virtual bool GetBoolParameter(ArkWebString key, bool defaultValue) = 0;
 
-  /*--web engine()--*/
+  /*--ark web()--*/
   virtual ArkFrameRateSettingAdapterVector GetLTPOConfig(const ArkWebString& settingName) = 0;
 };
 

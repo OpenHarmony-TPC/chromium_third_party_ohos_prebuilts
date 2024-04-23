@@ -48,7 +48,7 @@ size_t ArkOhosFileMapperWrapper::GetDataLen() {
   return ctocpp_->GetDataLen();
 }
 
-bool ArkOhosFileMapperWrapper::UnzipData(uint8_t*& dest, size_t& len) {
+bool ArkOhosFileMapperWrapper::UnzipData(uint8_t** dest, size_t& len) {
   return ctocpp_->UnzipData(dest, len);
 }
 

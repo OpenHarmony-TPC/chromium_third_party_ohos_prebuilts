@@ -98,7 +98,7 @@ size_t ArkOhosFileMapperCToCpp::GetDataLen() {
 }
 
 ARK_WEB_NO_SANITIZE
-bool ArkOhosFileMapperCToCpp::UnzipData(uint8_t *&dest, size_t &len) {
+bool ArkOhosFileMapperCToCpp::UnzipData(uint8_t **dest, size_t &len) {
   ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
 
   ark_ohos_file_mapper_t *_struct = GetStruct();
@@ -107,7 +107,7 @@ bool ArkOhosFileMapperCToCpp::UnzipData(uint8_t *&dest, size_t &len) {
   ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, unzip_data, false);
 
   // Execute
-  return _struct->unzip_data(_struct, &dest, &len);
+  return _struct->unzip_data(_struct, dest, &len);
 }
 
 ArkOhosFileMapperCToCpp::ArkOhosFileMapperCToCpp() {

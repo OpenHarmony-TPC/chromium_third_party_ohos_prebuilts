@@ -25,7 +25,7 @@ ArkOhosResourceAdapterWrapper::ArkOhosResourceAdapterWrapper(
 
 bool ArkOhosResourceAdapterWrapper::GetRawFileData(const std::string& rawFile,
                                                    size_t& len,
-                                                   uint8_t*& dest,
+                                                   uint8_t** dest,
                                                    bool isSys) {
   ArkWebString ark_raw_file = ArkWebStringClassToStruct(rawFile);
   bool result = ctocpp_->GetRawFileData(ark_raw_file, len, dest, isSys);

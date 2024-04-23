@@ -21,7 +21,7 @@ namespace OHOS::ArkWeb {
 
 ARK_WEB_NO_SANITIZE
 bool ArkOhosResourceAdapterCToCpp::GetRawFileData(const ArkWebString &rawFile,
-                                                  size_t &len, uint8_t *&dest,
+                                                  size_t &len, uint8_t **dest,
                                                   bool isSys) {
   ARK_WEB_CTOCPP_DV_LOG("capi struct is %{public}ld", (long)this);
 
@@ -31,7 +31,7 @@ bool ArkOhosResourceAdapterCToCpp::GetRawFileData(const ArkWebString &rawFile,
   ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_raw_file_data, false);
 
   // Execute
-  return _struct->get_raw_file_data(_struct, &rawFile, &len, &dest, isSys);
+  return _struct->get_raw_file_data(_struct, &rawFile, &len, dest, isSys);
 }
 
 ARK_WEB_NO_SANITIZE

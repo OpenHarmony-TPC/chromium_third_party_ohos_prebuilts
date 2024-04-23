@@ -282,11 +282,11 @@ ArkFrameRateSettingAdapterVector ArkSystemPropertiesAdapterCToCpp::GetLTPOConfig
   ark_system_properties_adapter_t* _struct = GetStruct();
   ARK_WEB_CTOCPP_CHECK_PARAM(_struct, ark_frame_rate_setting_adapter_vector_default);
 
-  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_ltpo_config,
+  ARK_WEB_CTOCPP_CHECK_FUNC_MEMBER(_struct, get_ltpoconfig,
                                    ark_frame_rate_setting_adapter_vector_default);
 
   // Execute
-  return _struct->get_ltpo_config(_struct, settingName);
+  return _struct->get_ltpoconfig(_struct, &settingName);
 }
 
 ArkSystemPropertiesAdapterCToCpp::ArkSystemPropertiesAdapterCToCpp() {
