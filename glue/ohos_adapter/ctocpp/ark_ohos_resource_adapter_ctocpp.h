@@ -34,7 +34,7 @@ public:
   virtual ~ArkOhosResourceAdapterCToCpp();
 
   // ArkOhosResourceAdapter methods.
-  bool GetRawFileData(const ArkWebString &rawFile, size_t &len, uint8_t *&dest,
+  bool GetRawFileData(const ArkWebString &rawFile, size_t &len, uint8_t **dest,
                       bool isSys) override;
 
   ArkWebRefPtr<ArkOhosFileMapper> GetRawFileMapper(const ArkWebString &rawFile,

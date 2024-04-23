@@ -25,6 +25,8 @@ typedef struct _ArkFrameRateSettingAdapter {
     int32_t preferredFrameRate_ {0};
 } ArkFrameRateSettingAdapter;
 
+const ArkFrameRateSettingAdapter ark_web_value_default = {0};
+
 typedef struct {
   int size;
   ArkFrameRateSettingAdapter *value;
@@ -33,4 +35,5 @@ typedef struct {
 } ArkFrameRateSettingAdapterVector;
 
 const ArkFrameRateSettingAdapterVector ark_frame_rate_setting_adapter_vector_default = { 0 };
+
 #endif // ARK_FRAME_RATE_SETTING_ADAPTER_VECTOR_H

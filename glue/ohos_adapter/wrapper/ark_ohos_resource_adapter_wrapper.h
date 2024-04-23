@@ -27,7 +27,7 @@ class ArkOhosResourceAdapterWrapper : public OHOS::NWeb::OhosResourceAdapter {
 
   bool GetRawFileData(const std::string& rawFile,
                       size_t& len,
-                      uint8_t*& dest,
+                      uint8_t** dest,
                       bool isSys = false) override;
 
   std::shared_ptr<NWeb::OhosFileMapper> GetRawFileMapper(

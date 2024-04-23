@@ -37,7 +37,7 @@ class ArkOhosFileMapperWrapper : public OHOS::NWeb::OhosFileMapper {
 
   size_t GetDataLen() override;
 
-  bool UnzipData(uint8_t*& dest, size_t& len) override;
+  bool UnzipData(uint8_t** dest, size_t& len) override;
 
  private:
   ArkWebRefPtr<ArkOhosFileMapper> ctocpp_;

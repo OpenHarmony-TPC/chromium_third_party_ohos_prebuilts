@@ -17,7 +17,6 @@
 #define ARK_RES_SCHED_CLIENT_ADAPTER_CAPI_H_
 #pragma once
 
-#include <unistd.h>
 #include "base/capi/ark_web_base_ref_counted_capi.h"
 
 #ifdef __cplusplus
