@@ -136,7 +136,7 @@ class AudioSystemManagerAdapter {
  
   virtual std::shared_ptr<AudioDeviceDescAdapter> GetDefaultInputDevice() = 0;
 
-  virtual bool SetLanguage(const std::string language) = 0;
+  virtual bool SetLanguage(const std::string& language) = 0;
 };
 }  // namespace OHOS::NWeb
 
