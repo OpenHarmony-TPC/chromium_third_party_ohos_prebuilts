@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -13,24 +13,19 @@
  * limitations under the License.
  */
 
-#ifndef KEYSTORE_ADAPTER_H
-#define KEYSTORE_ADAPTER_H
+#ifndef ADAPTER_BASE_H
+#define ADAPTER_BASE_H
 
-#include <cstdint>
-#include <string>
+#include <stdint.h>
 
 namespace OHOS::NWeb {
 
-class KeystoreAdapter {
-public:
-    KeystoreAdapter() = default;
-
-    virtual ~KeystoreAdapter() = default;
-
-    virtual std::string EncryptKey(const std::string alias, const std::string plainData) = 0;
-    virtual std::string DecryptKey(const std::string alis, const std::string encryptedData) = 0;
+struct FrameRateSetting {
+    int32_t min_ {0};
+    int32_t max_ {0};
+    int32_t preferredFrameRate_ {0};
 };
 
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // KEYSTORE_ADAPTER_H
+#endif // ADAPTER_BASE_H
